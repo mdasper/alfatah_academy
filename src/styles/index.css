@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #FBF6EE;
+  --color-bg-soft: #F6E9DC;
+  --color-bg-deep: #EBD3B0;
+  --color-surface: #FFFFFF;
+  --color-primary: #D9962B;
+  --color-primary-dark: #B87A1A;
+  --color-primary-light: #F3D9A4;
+  --color-heading: #2B2118;
+  --color-text: #5A4D41;
+  --color-muted: #9A8B7A;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(43, 33, 24, 0.05), 0 1px 2px rgba(43, 33, 24, 0.04);
+  --shadow-md: 0 10px 30px rgba(43, 33, 24, 0.08), 0 2px 6px rgba(43, 33, 24, 0.04);
+  --shadow-lg: 0 24px 60px rgba(43, 33, 24, 0.12), 0 4px 14px rgba(43, 33, 24, 0.06);
+  --shadow-glow: 0 14px 40px rgba(180, 130, 60, 0.14), 0 2px 6px rgba(180, 130, 60, 0.08);
+}
+
+:root {
+  --bg: #FBF6EE;
+  --bg-soft: #F6E9DC;
+  --bg-deep: #EBD3B0;
+  --surface: #FFFFFF;
+  --primary: #D9962B;
+  --primary-dark: #B87A1A;
+  --primary-light: #F3D9A4;
+  --heading: #2B2118;
+  --text: #5A4D41;
+  --muted: #9A8B7A;
+  --dark-bg: #1F1812;
+  --dark-bg-2: #2B2118;
+  --dark-card: #3A2D22;
+  --dark-card-hover: #45362A;
+  --dark-border: rgba(217, 150, 43, 0.28);
+  --on-dark: #F6EBDD;
+  --on-dark-muted: #CDBBA3;
+  --card-dark: #2B2118;
+  --card-dark-2: #3A2D22;
+  --card-dark-hover: #45362A;
+  --card-border: rgba(217, 150, 43, 0.35);
+  --card-muted: #A8967E;
+  --gold-gradient: linear-gradient(135deg, #EDBB63 0%, #D9962B 55%, #B87A1A 100%);
+  --ease-luxury: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--heading);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.2vw, 3.35rem);
+  }
+
+  h3 {
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
+  }
+
+  ::selection {
+    background-color: rgba(217, 150, 43, 0.22);
+    color: var(--heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial gold italic accent */
+.gold-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Faint paper-grain overlay (4% opacity, fixed, pointer-events none) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Gold gradient background utility */
+.bg-gold-gradient {
+  background: var(--gold-gradient);
+}
+
+/* Button shine sweep */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  transition: left 0.65s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  left: 135%;
+}
+
+/* Drifting cloud/wave keyframes for footer CTA */
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -14px, 0) scale(1.04);
+  }
+}
+
+@keyframes driftSlowReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 16px, 0) scale(1.03);
+  }
+}
+
+.animate-drift-slow {
+  animation: driftSlow 24s ease-in-out infinite;
+}
+
+.animate-drift-reverse {
+  animation: driftSlowReverse 28s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift-slow,
+  .animate-drift-reverse {
+    animation: none;
+  }
+}

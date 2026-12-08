@@ -1,0 +1,64 @@
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { LenisProvider } from "./hooks/useLenis";
+import Footer from "./components/Footer";
+import MobileActionBar from "./components/MobileActionBar";
+import Navbar from "./components/Navbar";
+import PageTransition from "./components/PageTransition";
+import Preloader from "./components/Preloader";
+import ScrollProgress from "./components/ScrollProgress";
+import WhatsAppButton from "./components/WhatsAppButton";
+
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const Courses = lazy(() => import("./pages/Courses"));
+const Faculty = lazy(() => import("./pages/Faculty"));
+const Contact = lazy(() => import("./pages/Contact"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <PageTransition>
+      <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/faculty" element={<Faculty />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </PageTransition>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <LenisProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[var(--heading)] focus:px-4 focus:py-2 focus:text-xs focus:text-white"
+        >
+          Skip to content
+        </a>
+
+        {/* Faint paper-grain overlay */}
+        <div className="paper-grain" aria-hidden="true" />
+
+        <ScrollProgress />
+        <Preloader />
+        <Navbar />
+
+        <AnimatedRoutes />
+
+        <Footer />
+        <WhatsAppButton />
+        <MobileActionBar />
+      </LenisProvider>
+    </BrowserRouter>
+  );
+}
