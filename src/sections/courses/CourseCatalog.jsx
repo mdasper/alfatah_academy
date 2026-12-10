@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Calendar, CheckCircle2, Clock, Star, X } from "lucide-react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -139,7 +140,7 @@ function CatalogCard({ course, onViewDetails }) {
               View Details
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
-            <Button to="/contact" variant="primary" className="!px-5 !py-2.5 !text-xs">
+            <Button to={`/courses/${course.id}`} variant="primary" className="!px-5 !py-2.5 !text-xs">
               Enroll Now
             </Button>
           </div>
