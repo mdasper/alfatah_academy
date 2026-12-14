@@ -9,33 +9,32 @@ import Reveal from "../../components/Reveal";
 import SectionHeading from "../../components/SectionHeading";
 
 export default function CourseFAQ() {
-  const { eyebrow, title, accent, cardTitle, cardText, cardCta, items } =
-    siteContent.pages.courses.faq;
+  const items = siteContent.faq;
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="relative bg-[var(--bg-soft)] py-[72px] md:py-[140px] px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+    <section className="relative bg-[var(--bg-soft)] py-16 md:py-24 px-[clamp(16px,4vw,64px)]">
+      <div className="mx-auto grid max-w-[1680px] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left Column */}
         <div className="lg:col-span-5">
           <SectionHeading
-            eyebrow={eyebrow}
-            title={title}
-            accent={accent}
+            eyebrow="Common Questions"
+            title="Frequently Asked"
+            accent="Questions"
             align="left"
           />
 
           <Reveal delay={0.15}>
             <Card className="mt-10 p-8">
               <h3 className="font-serif text-2xl font-semibold text-[var(--on-dark)]">
-                {cardTitle}
+                Still have questions?
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[var(--on-dark-muted)]">
-                {cardText}
+                Please contact us and our team will share the details for your grade, board, or course.
               </p>
               <div className="mt-6">
                 <Button to="/contact" variant="primary">
-                  {cardCta}
+                  Enquire Now
                 </Button>
               </div>
             </Card>

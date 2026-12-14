@@ -1,73 +1,64 @@
-import { motion } from "framer-motion";
-import { Eye, Target } from "lucide-react";
-import { siteContent } from "../../data/content";
-import { REVEAL_EASE } from "../../animations/easings";
+import { BookOpen, HeartHandshake, Users } from "lucide-react";
+import Reveal from "../../components/Reveal";
 
-const ICONS = { Eye, Target };
+const PILLARS = [
+  {
+    number: "01",
+    title: "Structured Learning Programmes",
+    icon: BookOpen,
+    text: "Well-organised online tuition across Grade 4 to Grade 12, aligned with CBSE, Tamil Nadu State Board, ICSE, and IGCSE.",
+  },
+  {
+    number: "02",
+    title: "Experienced Faculty",
+    icon: Users,
+    text: "Dedicated educators across Mathematics, Sciences, Social Science, Commerce, Languages, and Skill Development.",
+  },
+  {
+    number: "03",
+    title: "Personalised Academic Support",
+    icon: HeartHandshake,
+    text: "Individual attention so every student builds clarity, confidence, and steady academic progress.",
+  },
+];
 
 export default function VisionMission() {
-  const { eyebrow, title, accent, items } = siteContent.pages.about.visionMission;
-
   return (
     <section
-      className="relative w-full overflow-hidden py-16 md:py-24 px-5 sm:px-8 lg:px-12 text-[var(--on-dark)]"
-      style={{
-        background: "linear-gradient(180deg, #1F1812 0%, #2B2118 100%)",
-      }}
+      className="relative w-full py-16 md:py-24 px-[clamp(16px,4vw,64px)] text-[var(--on-dark)]"
+      style={{ background: "linear-gradient(180deg, #1F1812 0%, #2B2118 100%)" }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage: "radial-gradient(#D9962B 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[1680px]">
         <div className="text-center">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--primary-light)]">
-            {eyebrow}
+            🎓 How We Teach
           </span>
           <h2 className="mt-2 font-serif text-[var(--on-dark)]">
-            {title}{" "}
-            <span className="italic font-medium text-[var(--primary)]">
-              {accent}
-            </span>
+            Our Three{" "}
+            <span className="italic font-medium text-[var(--primary)]">Pillars</span>
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-          {items.map((item, idx) => {
-            const Icon = ICONS[item.icon];
-            const fromX = idx === 0 ? -30 : 30;
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {PILLARS.map((p, idx) => {
+            const Icon = p.icon;
             return (
-              <motion.div
-                key={item.number}
-                initial={{ opacity: 0, x: fromX }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.7, ease: REVEAL_EASE }}
-                className="relative h-full rounded-[24px] border border-[var(--dark-border)] bg-[var(--dark-card)] p-8 sm:p-10 shadow-[var(--shadow-lg)] transition-colors hover:bg-[var(--dark-card-hover)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-6 right-8 font-serif text-7xl font-bold text-[var(--primary)]/15 select-none"
-                >
-                  {item.number}
-                </span>
-
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-gradient text-white">
-                  {Icon && <Icon className="h-6 w-6" />}
+              <Reveal key={p.number} delay={idx * 0.08}>
+                <div className="h-full rounded-[24px] border border-[var(--dark-border)] bg-[var(--dark-card)] p-8 shadow-[var(--shadow-lg)]">
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-gradient text-white">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-serif text-4xl font-bold text-[var(--primary)]/25">
+                      {p.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-serif text-2xl font-semibold text-white">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-[var(--on-dark-muted)]">{p.text}</p>
                 </div>
-
-                <h3 className="mt-6 font-serif text-2xl font-semibold text-[var(--on-dark)]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-[var(--on-dark-muted)]">
-                  {item.text}
-                </p>
-              </motion.div>
+              </Reveal>
             );
           })}
         </div>

@@ -1,9 +1,10 @@
 import { siteContent } from "../data/content";
 import PageHero from "../components/PageHero";
 import CourseCatalog from "../sections/courses/CourseCatalog";
-import OnlineCoursesDark from "../sections/courses/OnlineCoursesDark";
+import BoardSubjectMatrixDark from "../sections/courses/BoardSubjectMatrixDark";
+import LanguagesSection from "../sections/courses/LanguagesSection";
+import SpecialCoursesDetailedDark from "../sections/courses/SpecialCoursesDetailedDark";
 import HowLearningWorks from "../sections/courses/HowLearningWorks";
-import LearningGuaranteeDark from "../sections/courses/LearningGuaranteeDark";
 import CourseFAQ from "../sections/courses/CourseFAQ";
 
 export default function Courses() {
@@ -13,9 +14,10 @@ export default function Courses() {
     <main id="main-content" className="relative w-full">
       <PageHero {...hero} />
       <CourseCatalog />
-      <OnlineCoursesDark />
+      <BoardSubjectMatrixDark />
+      <LanguagesSection />
+      <SpecialCoursesDetailedDark />
       <HowLearningWorks />
-      <LearningGuaranteeDark />
       <CourseFAQ />
     </main>
   );

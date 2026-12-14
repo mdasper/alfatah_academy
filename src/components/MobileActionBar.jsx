@@ -37,7 +37,7 @@ export default function MobileActionBar() {
           className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-gold-gradient text-xs font-semibold text-white shadow-[var(--shadow-sm)]"
         >
           <Calendar className="h-3.5 w-3.5" />
-          Book Demo
+          Enquire Now
         </Link>
       </div>
     </div>

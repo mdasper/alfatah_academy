@@ -1,23 +1,23 @@
 import HeroSection from "../sections/HeroSection";
+import ThreeProgrammes from "../sections/ThreeProgrammes";
+import BoardsWeTeachDark from "../sections/BoardsWeTeachDark";
 import SubjectsStrip from "../sections/SubjectsStrip";
-import AlfatahPromiseDark from "../sections/AlfatahPromiseDark";
-import PopularCourses from "../sections/PopularCourses";
-import WhyChooseUs from "../sections/WhyChooseUs";
-import StatsStrip from "../sections/StatsStrip";
-import TestimonialSection from "../sections/TestimonialSection";
-import MomentsMarquee from "../sections/MomentsMarquee";
+import SpecialCoursesCarouselDark from "../sections/SpecialCoursesCarouselDark";
+import WhyAlfath from "../sections/WhyAlfath";
+import AtAGlanceDark from "../sections/AtAGlanceDark";
+import MissionBanner from "../sections/MissionBanner";
 
 export default function Home() {
   return (
     <main id="main-content" className="relative w-full">
       <HeroSection />
+      <ThreeProgrammes />
+      <BoardsWeTeachDark />
       <SubjectsStrip />
-      <AlfatahPromiseDark />
-      <PopularCourses />
-      <WhyChooseUs />
-      <StatsStrip />
-      <TestimonialSection />
-      <MomentsMarquee />
+      <SpecialCoursesCarouselDark />
+      <WhyAlfath />
+      <AtAGlanceDark />
+      <MissionBanner />
     </main>
   );
 }

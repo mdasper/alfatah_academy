@@ -11,6 +11,11 @@ export default function Contact() {
       <PageHero {...hero} />
       <ContactFormSection />
       <ResponsePromiseDark />
+      <section className="w-full bg-[var(--bg-soft)] py-14 px-[clamp(16px,4vw,64px)] text-center">
+        <p className="font-serif italic text-xl text-[var(--heading)]">
+          {siteContent.brand.signOff}
+        </p>
+      </section>
     </main>
   );
 }

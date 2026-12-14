@@ -1,10 +1,56 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUp, Clock, GraduationCap, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, Globe, Mail, Phone } from "lucide-react";
 import { siteContent } from "../data/content";
 import { useLenis } from "../hooks/useLenis";
 import Button from "./Button";
 import Reveal from "./Reveal";
+
+const PER_PAGE_CTA = {
+  "/": {
+    eyebrow: "🎓 Online Tutoring | Grade 4 to 12",
+    heading: `Start learning with ${siteContent.brand.shortName}`,
+    subtext:
+      "Structured online programmes for Grade 4 to Grade 12, plus specialised language and skill-development courses.",
+    buttonLabel: "Enquire Now",
+    buttonPath: "/contact",
+    image: "/images/online-laptop.jpg",
+  },
+  "/about": {
+    eyebrow: "✨ Accessible Quality Education",
+    heading: "Explore Our Programmes",
+    subtext:
+      "Discover structured online learning across CBSE, Tamil Nadu State Board, ICSE, and IGCSE.",
+    buttonLabel: "Explore Courses",
+    buttonPath: "/courses",
+    image: "/images/teacher-students.jpg",
+  },
+  "/courses": {
+    eyebrow: "📚 Personalised Support",
+    heading: "Find the Right Course",
+    subtext:
+      "Not sure which programme fits best? Share your grade and board and we will guide you.",
+    buttonLabel: "Enquire Now",
+    buttonPath: "/contact",
+    image: "/images/english-books.jpg",
+  },
+  "/faculty": {
+    eyebrow: "👩‍🏫 Experienced Faculty",
+    heading: "Connect With Our Team",
+    subtext: "Have questions about our subject departments or online batches?",
+    buttonLabel: "Enquire Now",
+    buttonPath: "/contact",
+    image: "/images/group-study.jpg",
+  },
+  "/contact": {
+    eyebrow: "💬 Direct Support",
+    heading: "Chat on WhatsApp",
+    subtext: "Prefer a quick message? Reach our admissions team directly on WhatsApp.",
+    buttonLabel: "Message on WhatsApp",
+    href: siteContent.contact.whatsappUrl,
+    image: "/images/online-laptop.jpg",
+  },
+};
 
 function CreditBadge() {
   const [imgFailed, setImgFailed] = useState(false);
@@ -33,54 +79,6 @@ function CreditBadge() {
     </a>
   );
 }
-
-const PER_PAGE_CTA = {
-  "/": {
-    eyebrow: "🎓 Begin Your Journey",
-    heading: "Book Your Free Demo",
-    subtext: "Experience our small-batch teaching first-hand with zero obligation.",
-    buttonLabel: "Book Free Demo",
-    buttonPath: "/contact",
-    image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
-  },
-  "/about": {
-    eyebrow: "🏛️ Experience Alfatah",
-    heading: "Visit Our Campus",
-    subtext: "Tour our sunlit classrooms, meet our Principal, and see how we mentor.",
-    buttonLabel: "Schedule a Visit",
-    buttonPath: "/contact",
-    image:
-      "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80",
-  },
-  "/courses": {
-    eyebrow: "📚 Tailored Tracks",
-    heading: "Find the Right Course",
-    subtext: "Not sure which batch fits your child? Our counselors will guide you.",
-    buttonLabel: "Get Course Guidance",
-    buttonPath: "/contact",
-    image:
-      "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
-  },
-  "/faculty": {
-    eyebrow: "👩‍🏫 20+ Mentors",
-    heading: "Meet Your Teacher",
-    subtext: "Book a 1-on-1 demo session with any of our subject specialists.",
-    buttonLabel: "Book a Demo",
-    buttonPath: "/contact",
-    image:
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
-  },
-  "/contact": {
-    eyebrow: "💬 Instant Support",
-    heading: "Chat on WhatsApp",
-    subtext: "Prefer a quick message? Reach our admissions desk directly on WhatsApp.",
-    buttonLabel: "Message on WhatsApp",
-    href: siteContent.contact.whatsappUrl,
-    image:
-      "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80",
-  },
-};
 
 function SocialIcon({ name }) {
   const props = {
@@ -145,20 +143,6 @@ export default function Footer() {
         background: "linear-gradient(180deg, #1F1812 0%, #17110C 100%)",
       }}
     >
-      {/* Faint dotted pattern & gold glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage: "radial-gradient(#D9962B 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(217,150,43,0.16)_0%,transparent_70%)] blur-3xl"
-      />
-
       {/* Per-Page Unique CTA Band */}
       <div className="relative z-10 mx-auto max-w-[1680px] px-[clamp(16px,4vw,64px)] pt-16">
         <Reveal>
@@ -207,8 +191,8 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <Link to="/" className="inline-flex items-center gap-3">
               <img
-                src="/images/alfatah-logo.jpg"
-                alt="Alfatah Academy Logo"
+                src={siteContent.brand.logo}
+                alt={`${siteContent.brand.name} Logo`}
                 width="44"
                 height="44"
                 className="h-11 w-11 rounded-xl border border-[var(--dark-border)] object-cover"
@@ -255,56 +239,70 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Programs (3 cols) */}
+          {/* Column 3: Programmes (3 cols) */}
           <div className="lg:col-span-3">
             <h3 className="font-serif text-lg font-semibold text-[var(--on-dark)]">
-              Programs
+              Programmes
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {siteContent.footerColumns.courses.map((course) => (
-                <li key={course.label}>
+              {siteContent.footerColumns.programmes.map((prog) => (
+                <li key={prog.label}>
                   <Link
-                    to={course.path}
+                    to={prog.path}
                     className="text-sm text-[var(--on-dark-muted)] transition-colors hover:text-[var(--primary-light)]"
                   >
-                    {course.label}
+                    {prog.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 4: Contact (3 cols) */}
+          {/* Column 4: Boards & Contact (3 cols) */}
           <div className="lg:col-span-3">
             <h3 className="font-serif text-lg font-semibold text-[var(--on-dark)]">
-              Contact Us
+              Boards &amp; Contact
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[var(--on-dark-muted)]">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]" />
-                <span>{siteContent.contact.address}</span>
-              </li>
+            <ul className="mt-4 space-y-2 text-sm text-[var(--on-dark-muted)]">
+              {siteContent.footerColumns.boards.map((b) => (
+                <li key={b.label}>
+                  <Link
+                    to={b.path}
+                    className="transition-colors hover:text-[var(--primary-light)]"
+                  >
+                    {b.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-5 space-y-2.5 border-t border-[var(--dark-border)] pt-4 text-sm text-[var(--on-dark-muted)]">
+              {siteContent.contact.phone && (
+                <li className="flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 shrink-0 text-[var(--primary)]" />
+                  <span>{siteContent.contact.phone}</span>
+                </li>
+              )}
+              {siteContent.contact.email && (
+                <li className="flex items-center gap-2.5">
+                  <Mail className="h-4 w-4 shrink-0 text-[var(--primary)]" />
+                  <span>{siteContent.contact.email}</span>
+                </li>
+              )}
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[var(--primary)]" />
-                <span>{siteContent.contact.phone}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[var(--primary)]" />
-                <span>{siteContent.contact.email}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-[var(--primary)]" />
-                <span>{siteContent.contact.timings}</span>
+                <Globe className="h-4 w-4 shrink-0 text-[var(--primary)]" />
+                <span>{siteContent.contact.modeLabel}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright + Back to Top + CreditBadge */}
+        {/* Sign-off & Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--dark-border)] pt-6 text-xs text-[var(--on-dark-muted)] lg:flex-row">
           <p>{siteContent.brand.copyright}</p>
+          <p className="font-serif italic text-sm text-[var(--primary-light)] text-center">
+            {siteContent.brand.signOff}
+          </p>
           <div className="flex items-center gap-4">
-            <span className="tracking-widest uppercase">{siteContent.brand.tagline}</span>
             <button
               type="button"
               onClick={scrollToTop}
@@ -313,8 +311,8 @@ export default function Footer() {
             >
               <ArrowUp className="h-4 w-4" />
             </button>
+            <CreditBadge />
           </div>
-          <CreditBadge />
         </div>
       </div>
     </footer>

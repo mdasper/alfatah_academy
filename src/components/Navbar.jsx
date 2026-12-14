@@ -93,14 +93,17 @@ export default function Navbar() {
             className="flex items-center gap-3 group shrink-0"
           >
             <img
-              src="/images/alfatah-logo.jpg"
-              alt="Alfatah Academy Logo"
+              src={siteContent.brand.logo}
+              alt={`${siteContent.brand.name} Logo`}
               width="56"
               height="56"
               className="h-12 w-12 md:h-14 md:w-14 rounded-xl border border-[rgba(217,150,43,0.45)] object-cover shadow-[var(--shadow-sm)] transition-transform duration-300 group-hover:scale-105"
             />
             <span className="font-serif text-xl md:text-2xl font-bold tracking-[-0.02em] text-[var(--heading)]">
-              <span className="text-[var(--primary)]">A</span>lfatah Academy
+              <span className="text-[var(--primary)]">
+                {siteContent.brand.shortName.charAt(0)}
+              </span>
+              {siteContent.brand.shortName.slice(1)}
             </span>
           </Link>
 

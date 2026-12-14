@@ -4,7 +4,7 @@ import { useLenis } from "../hooks/useLenis";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { siteContent } from "../data/content";
 
-const BRAND_LETTERS = siteContent.brand.name.split("");
+const BRAND_LETTERS = siteContent.brand.shortName.split("");
 
 export default function Preloader() {
   const { lenis, introComplete, setIntroComplete } = useLenis();
@@ -194,8 +194,8 @@ export default function Preloader() {
         {/* Client Logo */}
         <div ref={capRef} className="mb-6">
           <img
-            src="/images/alfatah-logo.jpg"
-            alt="Alfatah Academy Logo"
+            src={siteContent.brand.logo}
+            alt={`${siteContent.brand.name} Logo`}
             width="96"
             height="96"
             className="h-24 w-24 rounded-2xl border-2 border-[rgba(217,150,43,0.45)] object-cover shadow-[var(--shadow-glow)]"

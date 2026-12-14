@@ -2,9 +2,9 @@ import { siteContent } from "../data/content";
 import PageHero from "../components/PageHero";
 import OurStory from "../sections/about/OurStory";
 import VisionMission from "../sections/about/VisionMission";
-import JourneyTimeline from "../sections/about/JourneyTimeline";
-import ValuesInActionDark from "../sections/about/ValuesInActionDark";
-import FacilitiesGallery from "../sections/about/FacilitiesGallery";
+import WhoWeTeach from "../sections/about/WhoWeTeach";
+import OnlineExperienceDark from "../sections/about/OnlineExperienceDark";
+import OurPromiseLight from "../sections/about/OurPromiseLight";
 
 export default function About() {
   const hero = siteContent.pages.about.hero;
@@ -14,9 +14,9 @@ export default function About() {
       <PageHero {...hero} />
       <OurStory />
       <VisionMission />
-      <JourneyTimeline />
-      <ValuesInActionDark />
-      <FacilitiesGallery />
+      <WhoWeTeach />
+      <OnlineExperienceDark />
+      <OurPromiseLight />
     </main>
   );
 }
