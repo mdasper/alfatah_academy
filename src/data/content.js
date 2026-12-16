@@ -176,7 +176,7 @@ export const siteContent = {
       id: "chemistry",
       name: "Chemistry",
       emoji: "⚗️",
-      image: "/images/science-lab.webp",
+      image: "/images/sunlit-class.webp",
       group: "Science streams",
       boards: "all",
       grades: "Grade 4 to 12",
