@@ -56,7 +56,7 @@
 export const siteContent = {
   /** @type {BrandConfig} */
   brand: {
-    name: "Alfath Online Tutoring Academy",
+    name: "Alfath Online Tutoring Private Limited",
     shortName: "Alfath",
     tagline: "Empowering Students Through Quality Education",
     signOff: "ALFATH: Empowering Students Through Quality Education!",
@@ -65,7 +65,7 @@ export const siteContent = {
     mission:
       "At Alfath, our mission is to make quality education accessible through structured learning programmes, experienced faculty and personalised academic support.",
     logo: "/images/alfatah-logo.jpg",
-    copyright: `© ${new Date().getFullYear()} Alfath Online Tutoring Academy. All rights reserved.`,
+    copyright: `© ${new Date().getFullYear()} Alfath Online Tutoring Private Limited. All rights reserved.`,
   },
 
   navLinks: [

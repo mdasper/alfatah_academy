@@ -58,7 +58,7 @@ export default function FacultyDirectory() {
                       {m.department}
                     </span>
                     <h3 className="font-serif text-lg font-semibold text-white">
-                      {m.name}
+                      Experienced Faculties
                     </h3>
                   </div>
                 </div>
