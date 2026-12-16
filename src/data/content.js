@@ -252,7 +252,7 @@ export const siteContent = {
       script: "Arabic",
       dir: "rtl",
       lang: "ar",
-      image: "/images/student-desk.webp",
+      image: "/images/arabic-study.webp",
       short: "Guided Arabic reading, writing, and foundational comprehension.",
     },
     {
@@ -261,7 +261,7 @@ export const siteContent = {
       nativeName: "हिन्दी",
       script: "Devanagari",
       lang: "hi",
-      image: "/images/english-books.webp",
+      image: "/images/hindi-notebook.webp",
       short: "Online Hindi language support for grammar, reading, and writing.",
     },
     {
@@ -270,7 +270,7 @@ export const siteContent = {
       nativeName: "Français",
       script: "Latin",
       lang: "fr",
-      image: "/images/group-study.webp",
+      image: "/images/french-study.webp",
       short: "Interactive French language tuition for school and beginners.",
     },
   ],
@@ -330,7 +330,7 @@ export const siteContent = {
       duration: "On enquiry",
       emoji: "⚡",
       short: "Fast, logical calculation techniques to boost speed and confidence in maths.",
-      image: "/images/math-board.webp",
+      image: "/images/vedic-maths.webp",
     },
   ],
 
