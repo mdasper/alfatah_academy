@@ -213,19 +213,72 @@ export default function CourseCatalog() {
                 <X className="h-4 w-4" />
               </button>
 
-              <span className="inline-block rounded-full bg-gold-gradient px-3.5 py-1 text-xs font-medium text-white">
+              <div className="mt-4 aspect-[16/9] w-full overflow-hidden rounded-[18px]">
+                <SmartImage
+                  src={selectedCourse.image}
+                  alt={selectedCourse.title}
+                  width="640"
+                  height="360"
+                  fallbackEmoji={selectedCourse.emoji}
+                  className="h-full w-full"
+                />
+              </div>
+
+              <span className="mt-5 inline-block rounded-full bg-gold-gradient px-3.5 py-1 text-xs font-medium text-white">
                 {selectedCourse.category}
               </span>
-              <h3 className="mt-4 font-serif text-3xl font-semibold text-[var(--heading)]">
+              <h3 className="mt-3 font-serif text-3xl font-semibold text-[var(--heading)]">
                 {selectedCourse.title}
               </h3>
-              <p className="mt-4 text-sm text-[var(--text)]">{selectedCourse.short}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text)]">
+                {selectedCourse.short}
+              </p>
 
-              <div className="mt-6 space-y-2 rounded-[20px] border border-[rgba(217,150,43,0.25)] bg-white p-5 text-xs text-[var(--heading)]">
-                <p><strong>Duration:</strong> {selectedCourse.duration}</p>
-                <p><strong>Fees:</strong> {selectedCourse.fee}</p>
-                <p><strong>Syllabus &amp; Schedule:</strong> Shared on enquiry</p>
+              <div className="mt-6 grid grid-cols-2 gap-3 rounded-[20px] border border-[rgba(217,150,43,0.25)] bg-white p-5 text-xs text-[var(--heading)]">
+                <div>
+                  <span className="text-[var(--muted)]">Level / Grade</span>
+                  <p className="mt-0.5 font-semibold">{selectedCourse.grade}</p>
+                </div>
+                <div>
+                  <span className="text-[var(--muted)]">Boards / Track</span>
+                  <p className="mt-0.5 font-semibold">{selectedCourse.boardLabel}</p>
+                </div>
+                <div>
+                  <span className="text-[var(--muted)]">Duration</span>
+                  <p className="mt-0.5 font-semibold">{selectedCourse.duration}</p>
+                </div>
+                <div>
+                  <span className="text-[var(--muted)]">Mode &amp; Fees</span>
+                  <p className="mt-0.5 font-semibold">Online · {selectedCourse.fee}</p>
+                </div>
               </div>
+
+              <h4 className="mt-6 font-serif text-lg font-semibold text-[var(--heading)]">
+                Programme Highlights
+              </h4>
+              <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[var(--text)]">
+                {selectedCourse.category === "School Tuition" && (
+                  <>
+                    <li>• Aligned with CBSE, Tamil Nadu State Board, ICSE &amp; IGCSE</li>
+                    <li>• Structured online lessons with experienced faculty</li>
+                    <li>• Personalised academic support for Grade 4 to 12</li>
+                  </>
+                )}
+                {selectedCourse.category === "Language Courses" && (
+                  <>
+                    <li>• Structured reading, writing &amp; comprehension</li>
+                    <li>• Guided online practice at your own pace</li>
+                    <li>• Suitable for school students &amp; beginners</li>
+                  </>
+                )}
+                {selectedCourse.category === "Special Courses" && (
+                  <>
+                    <li>• Focused skill-development &amp; conceptual mastery</li>
+                    <li>• Step-by-step progression ({selectedCourse.duration})</li>
+                    <li>• Personalised online guidance from experienced faculty</li>
+                  </>
+                )}
+              </ul>
 
               <div className="mt-8">
                 <Button to={`/contact?${selectedCourse.queryParams}`} variant="primary" className="w-full">
