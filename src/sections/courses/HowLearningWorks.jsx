@@ -15,7 +15,7 @@ const STEPS = [
     title: "Enroll",
     emoji: "📝",
     desc: "Pick your course and book a free demo class.",
-    image: "/images/group-study.jpg",
+    image: "/images/group-study.webp",
     gets: ["Free demo class", "Diagnostic level check", "Flexible batch choice"],
   },
   {
@@ -23,7 +23,7 @@ const STEPS = [
     title: "Learn",
     emoji: "📚",
     desc: "Expert teachers explain every concept in small batches.",
-    image: "/images/teacher-students.jpg",
+    image: "/images/teacher-students.webp",
     gets: ["Live interactive classes", "Structured study notes", "1-on-1 doubt clearing"],
   },
   {
@@ -31,7 +31,7 @@ const STEPS = [
     title: "Practice",
     emoji: "✏️",
     desc: "Daily practice, weekly tests and instant feedback.",
-    image: "/images/math-board.jpg",
+    image: "/images/math-board.webp",
     gets: ["Guided worksheets", "Weekly mock tests", "Detailed progress reports"],
   },
   {
@@ -39,7 +39,7 @@ const STEPS = [
     title: "Excel",
     emoji: "🏆",
     desc: "Track growth, boost confidence, score higher.",
-    image: "/images/campus-hall.jpg",
+    image: "/images/campus-hall.webp",
     gets: ["Monthly parent updates", "Exam revision plan", "Top board results"],
   },
 ];

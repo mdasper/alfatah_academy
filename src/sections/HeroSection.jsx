@@ -17,7 +17,7 @@ const HERO_SLIDES = [
     headlineAfter: "Grade 4 to 12",
     subtitle:
       "We are pleased to offer a wide range of online learning programmes for students from Grade 4 to Grade 12, along with specialised language and skill-development courses.",
-    image: "/images/online-laptop.jpg",
+    image: "/images/online-laptop.webp",
     alt: "Student learning online on a laptop",
   },
   {
@@ -28,7 +28,7 @@ const HERO_SLIDES = [
     headlineAfter: "and IGCSE",
     subtitle:
       "Structured online tuition aligned with CBSE, Tamil Nadu State Board, ICSE, and IGCSE (O Level & A Level).",
-    image: "/images/teacher-students.jpg",
+    image: "/images/teacher-students.webp",
     alt: "Educator guiding students in a structured lesson",
   },
   {
@@ -39,7 +39,7 @@ const HERO_SLIDES = [
     headlineAfter: "doors",
     subtitle:
       "Specialised online language courses in Tamil, Arabic, Hindi, and French.",
-    image: "/images/english-books.jpg",
+    image: "/images/english-books.webp",
     alt: "Language books and study notebooks",
     showLanguages: true,
   },
@@ -51,7 +51,7 @@ const HERO_SLIDES = [
     headlineAfter: "and more",
     subtitle:
       "Focused skill-development programmes including Abacus (Levels 1–10), Vedic Mathematics, Spoken English, and NEET & JEE Foundation.",
-    image: "/images/science-lab.jpg",
+    image: "/images/science-lab.webp",
     alt: "Science and mathematics learning",
   },
 ];

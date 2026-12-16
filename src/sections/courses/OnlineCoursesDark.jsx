@@ -93,7 +93,7 @@ export default function OnlineCoursesDark() {
 
               <div className="relative mt-4 overflow-hidden rounded-[16px]">
                 <img
-                  src="/images/online-laptop.jpg"
+                  src="/images/online-laptop.webp"
                   alt={current.title}
                   loading="lazy"
                   width="640"

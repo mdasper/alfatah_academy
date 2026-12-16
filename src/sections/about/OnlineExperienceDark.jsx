@@ -19,7 +19,7 @@ export default function OnlineExperienceDark() {
           <Reveal>
             <div className="overflow-hidden rounded-[24px] border border-[var(--dark-border)] shadow-[var(--shadow-lg)]">
               <SmartImage
-                src="/images/online-laptop.jpg"
+                src="/images/online-laptop.webp"
                 alt="Online learning from home"
                 width="800"
                 height="520"

@@ -14,7 +14,7 @@ const PER_PAGE_CTA = {
       "Structured online programmes for Grade 4 to Grade 12, plus specialised language and skill-development courses.",
     buttonLabel: "Enquire Now",
     buttonPath: "/contact",
-    image: "/images/online-laptop.jpg",
+    image: "/images/online-laptop.webp",
   },
   "/about": {
     eyebrow: "✨ Accessible Quality Education",
@@ -23,7 +23,7 @@ const PER_PAGE_CTA = {
       "Discover structured online learning across CBSE, Tamil Nadu State Board, ICSE, and IGCSE.",
     buttonLabel: "Explore Courses",
     buttonPath: "/courses",
-    image: "/images/teacher-students.jpg",
+    image: "/images/teacher-students.webp",
   },
   "/courses": {
     eyebrow: "📚 Personalised Support",
@@ -32,7 +32,7 @@ const PER_PAGE_CTA = {
       "Not sure which programme fits best? Share your grade and board and we will guide you.",
     buttonLabel: "Enquire Now",
     buttonPath: "/contact",
-    image: "/images/english-books.jpg",
+    image: "/images/english-books.webp",
   },
   "/faculty": {
     eyebrow: "👩‍🏫 Experienced Faculty",
@@ -40,7 +40,7 @@ const PER_PAGE_CTA = {
     subtext: "Have questions about our subject departments or online batches?",
     buttonLabel: "Enquire Now",
     buttonPath: "/contact",
-    image: "/images/group-study.jpg",
+    image: "/images/group-study.webp",
   },
   "/contact": {
     eyebrow: "💬 Direct Support",
@@ -48,7 +48,7 @@ const PER_PAGE_CTA = {
     subtext: "Prefer a quick message? Reach our admissions team directly on WhatsApp.",
     buttonLabel: "Message on WhatsApp",
     href: siteContent.contact.whatsappUrl,
-    image: "/images/online-laptop.jpg",
+    image: "/images/online-laptop.webp",
   },
 };
 

@@ -18,7 +18,7 @@ export default function FacultySpotlight() {
             />
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-[40px] shadow-[var(--shadow-lg)]">
               <SmartImage
-                src="/images/teacher-students.jpg"
+                src="/images/teacher-students.webp"
                 alt={s.name}
                 width="760"
                 height="950"

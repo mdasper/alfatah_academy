@@ -10,18 +10,18 @@ import SmartImage from "../../components/SmartImage";
 const CATEGORIES = ["All", "Classrooms", "Labs", "Library", "Activities"];
 
 const GALLERY_ITEMS = [
-  { src: "/images/hero-classroom.jpg", caption: "Collaborative Study Tables", category: "Classrooms", emoji: "🏫", aspect: "aspect-[4/5]" },
-  { src: "/images/math-board.jpg", caption: "Interactive Math Sessions", category: "Classrooms", emoji: "🧮", aspect: "aspect-[4/3]" },
-  { src: "/images/science-lab.jpg", caption: "Science & Lab Demonstrations", category: "Labs", emoji: "🔬", aspect: "aspect-[1/1]" },
-  { src: "/images/english-books.jpg", caption: "Quiet Reading & Library Corner", category: "Library", emoji: "📚", aspect: "aspect-[4/5]" },
-  { src: "/images/group-study.jpg", caption: "Small-Group Mentorship", category: "Activities", emoji: "🤝", aspect: "aspect-[4/3]" },
-  { src: "/images/sunlit-class.jpg", caption: "Bright Sunlit Classrooms", category: "Classrooms", emoji: "☀️", aspect: "aspect-[1/1]" },
-  { src: "/images/online-laptop.jpg", caption: "Live Online Studio & Computer Lab", category: "Labs", emoji: "💻", aspect: "aspect-[4/3]" },
-  { src: "/images/campus-hall.jpg", caption: "Weekly Assessment Hall", category: "Activities", emoji: "🏆", aspect: "aspect-[4/5]" },
-  { src: "/images/teacher-students.jpg", caption: "Smart Board Teaching", category: "Classrooms", emoji: "👩‍🏫", aspect: "aspect-[4/3]" },
-  { src: "/images/student-desk.jpg", caption: "Focused Study Desks", category: "Library", emoji: "✏️", aspect: "aspect-[1/1]" },
-  { src: "/images/hero-classroom.jpg", caption: "Prize-Giving & Celebrations", category: "Activities", emoji: "🎉", aspect: "aspect-[4/3]" },
-  { src: "/images/science-lab.jpg", caption: "Practical Experiment Zone", category: "Labs", emoji: "⚗️", aspect: "aspect-[4/5]" },
+  { src: "/images/hero-classroom.webp", caption: "Collaborative Study Tables", category: "Classrooms", emoji: "🏫", aspect: "aspect-[4/5]" },
+  { src: "/images/math-board.webp", caption: "Interactive Math Sessions", category: "Classrooms", emoji: "🧮", aspect: "aspect-[4/3]" },
+  { src: "/images/science-lab.webp", caption: "Science & Lab Demonstrations", category: "Labs", emoji: "🔬", aspect: "aspect-[1/1]" },
+  { src: "/images/english-books.webp", caption: "Quiet Reading & Library Corner", category: "Library", emoji: "📚", aspect: "aspect-[4/5]" },
+  { src: "/images/group-study.webp", caption: "Small-Group Mentorship", category: "Activities", emoji: "🤝", aspect: "aspect-[4/3]" },
+  { src: "/images/sunlit-class.webp", caption: "Bright Sunlit Classrooms", category: "Classrooms", emoji: "☀️", aspect: "aspect-[1/1]" },
+  { src: "/images/online-laptop.webp", caption: "Live Online Studio & Computer Lab", category: "Labs", emoji: "💻", aspect: "aspect-[4/3]" },
+  { src: "/images/campus-hall.webp", caption: "Weekly Assessment Hall", category: "Activities", emoji: "🏆", aspect: "aspect-[4/5]" },
+  { src: "/images/teacher-students.webp", caption: "Smart Board Teaching", category: "Classrooms", emoji: "👩‍🏫", aspect: "aspect-[4/3]" },
+  { src: "/images/student-desk.webp", caption: "Focused Study Desks", category: "Library", emoji: "✏️", aspect: "aspect-[1/1]" },
+  { src: "/images/hero-classroom.webp", caption: "Prize-Giving & Celebrations", category: "Activities", emoji: "🎉", aspect: "aspect-[4/3]" },
+  { src: "/images/science-lab.webp", caption: "Practical Experiment Zone", category: "Labs", emoji: "⚗️", aspect: "aspect-[4/5]" },
 ];
 
 export default function FacilitiesGallery() {

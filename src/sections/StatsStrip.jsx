@@ -81,7 +81,7 @@ export default function StatsStrip() {
     <section className="relative w-full overflow-hidden bg-[var(--bg-soft)] py-16 md:py-24 px-[clamp(16px,4vw,64px)]">
       {/* Subtle photo collage backdrop */}
       <img
-        src="/images/group-study.jpg"
+        src="/images/group-study.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"

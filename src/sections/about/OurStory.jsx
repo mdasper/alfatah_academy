@@ -11,7 +11,7 @@ export default function OurStory() {
           <div className="relative w-full max-w-[400px]">
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-[40px] shadow-[var(--shadow-lg)]">
               <SmartImage
-                src="/images/online-laptop.jpg"
+                src="/images/online-laptop.webp"
                 alt="Online learning at Alfath"
                 width="800"
                 height="1000"
@@ -20,7 +20,7 @@ export default function OurStory() {
             </div>
             <div className="absolute -bottom-5 -right-4 w-44 rotate-3 overflow-hidden rounded-[20px] border-4 border-[var(--bg)] shadow-[var(--shadow-lg)]">
               <SmartImage
-                src="/images/student-desk.jpg"
+                src="/images/student-desk.webp"
                 alt="Student studying at home"
                 width="400"
                 height="300"
