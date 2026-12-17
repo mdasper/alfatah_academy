@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useLenis } from "../hooks/useLenis";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { useReducedMotion } from "../lib/motion";
 import { siteContent } from "../data/content";
 
@@ -9,6 +10,7 @@ const BRAND_LETTERS = siteContent.brand.shortName.split("");
 export default function Preloader() {
   const { lenis, introComplete, setIntroComplete } = useLenis();
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const [shouldRender, setShouldRender] = useState(() => !introComplete);
   const [percent, setPercent] = useState(0);
 
@@ -32,12 +34,12 @@ export default function Preloader() {
       setShouldRender(false);
     };
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || isMobile) {
       const ctx = gsap.context(() => {
         gsap.to(rootRef.current, {
           opacity: 0,
-          duration: 0.4,
-          delay: 0.15,
+          duration: 0.45,
+          delay: isMobile ? 0.9 : 0.15,
           ease: "power2.out",
           onComplete: finishIntro,
         });

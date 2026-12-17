@@ -50,7 +50,7 @@ export default function CourseLanding() {
   };
 
   const inputBase =
-    "w-full min-h-[48px] rounded-[12px] border border-[rgba(217,150,43,0.28)] bg-[var(--bg)]/50 px-4 text-sm text-[var(--heading)] focus:border-[var(--primary)] focus:bg-[var(--surface)] focus:outline-none";
+    "w-full min-h-[48px] rounded-[12px] border border-[rgba(217,150,43,0.28)] bg-[var(--bg)]/50 px-4 text-base text-[var(--heading)] focus:border-[var(--primary)] focus:bg-[var(--surface)] focus:outline-none";
 
   return (
     <main id="main-content" className="relative w-full">
@@ -99,7 +99,7 @@ export default function CourseLanding() {
               {errors.studentName && <p className="text-xs text-red-600">{errors.studentName}</p>}
               <input type="text" placeholder="Parent / Guardian Name *" value={form.parentName} onChange={(e) => setForm({ ...form, parentName: e.target.value })} className={inputBase} />
               {errors.parentName && <p className="text-xs text-red-600">{errors.parentName}</p>}
-              <input type="tel" placeholder="Phone (+91 10-digit) *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputBase} />
+              <input type="tel" inputMode="numeric" autoComplete="tel" placeholder="Phone (+91 10-digit) *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputBase} />
               {errors.phone && <p className="text-xs text-red-600">{errors.phone}</p>}
               <input type="email" placeholder="Email (Optional)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputBase} />
               <Button type="submit" variant="primary" disabled={submitting} data-cta="course-landing-submit" className="w-full">

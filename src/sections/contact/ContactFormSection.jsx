@@ -144,7 +144,7 @@ export default function ContactFormSection() {
   };
 
   const inputBase =
-    "w-full min-h-[48px] rounded-[12px] border border-[rgba(217,150,43,0.28)] bg-[var(--bg)]/40 px-4 text-sm text-[var(--heading)] transition-all focus:border-[var(--primary)] focus:bg-[var(--surface)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20";
+    "w-full min-h-[48px] rounded-[12px] border border-[rgba(217,150,43,0.28)] bg-[var(--bg)]/40 px-4 text-base text-[var(--heading)] transition-all focus:border-[var(--primary)] focus:bg-[var(--surface)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20";
 
   return (
     <section className="relative w-full bg-[var(--bg)] py-16 md:py-24 px-[clamp(16px,4vw,64px)]">
@@ -238,6 +238,8 @@ export default function ContactFormSection() {
                   <div>
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel"
                       placeholder="Phone (+91 10-digit) *"
                       value={form.phone}
                       onChange={(e) => {

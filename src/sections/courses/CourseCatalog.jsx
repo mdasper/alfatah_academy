@@ -194,15 +194,20 @@ export default function CourseCatalog() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedCourse(null)}
-            className="fixed inset-0 z-[90] flex justify-end bg-[#1F1812]/70 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] flex items-end justify-center bg-[#1F1812]/70 backdrop-blur-sm sm:items-stretch sm:justify-end"
           >
             <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: "0%" }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.4, ease: LUXURY_EASE }}
+              initial={{ y: "100%", x: 0 }}
+              animate={{ y: "0%", x: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ duration: 0.35, ease: LUXURY_EASE }}
+              drag="y"
+              dragConstraints={{ top: 0, bottom: 0 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.y > 80) setSelectedCourse(null);
+              }}
               onClick={(e) => e.stopPropagation()}
-              className="relative h-full w-full max-w-md overflow-y-auto bg-[var(--bg)] p-6 sm:p-8 shadow-[var(--shadow-lg)]"
+              className="relative max-h-[88dvh] w-full overflow-y-auto rounded-t-[28px] bg-[var(--bg)] p-6 shadow-[var(--shadow-lg)] sm:h-full sm:max-h-none sm:max-w-md sm:rounded-none sm:p-8"
             >
               <button
                 type="button"
