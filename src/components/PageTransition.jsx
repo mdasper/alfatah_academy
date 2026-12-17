@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LUXURY_EASE } from "../animations/easings";
 import { useLenis } from "../hooks/useLenis";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { easings, useReducedMotion } from "../lib/motion";
 import { siteContent } from "../data/content";
 
 const ROUTE_TITLES = {
@@ -18,19 +18,17 @@ const ROUTE_TITLES = {
 export default function PageTransition({ children }) {
   const location = useLocation();
   const { lenis, setIsTransitioning } = useLenis();
-  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const prefersReducedMotion = useReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 767px)");
 
-  const pageTitle = ROUTE_TITLES[location.pathname] || "Alfatah Academy";
+  const pageTitle = ROUTE_TITLES[location.pathname] || siteContent.brand.shortName;
+  const curtainDur = isMobile ? 0.35 : 0.45;
+  const holdDelay = isMobile ? 0.22 : 0.3;
 
   useEffect(() => {
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 80);
     return () => clearTimeout(timer);
   }, [location.pathname, lenis]);
 
@@ -42,7 +40,7 @@ export default function PageTransition({ children }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.2 }}
         >
           {children}
         </motion.div>
@@ -64,20 +62,19 @@ export default function PageTransition({ children }) {
         onAnimationStart={() => setIsTransitioning(true)}
         onAnimationComplete={() => setIsTransitioning(false)}
       >
-        {/* Gold-gradient curtain with curved SVG top edge */}
+        {/* Gold-gradient curved-top curtain (<1.1s desktop, ~0.7s mobile) */}
         <motion.div
           className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-gold-gradient"
           initial={{ y: "0%" }}
           animate={{
             y: "-105%",
-            transition: { duration: 0.65, delay: 0.38, ease: LUXURY_EASE },
+            transition: { duration: curtainDur, delay: holdDelay, ease: easings.smooth },
           }}
           exit={{
             y: "0%",
-            transition: { duration: 0.6, ease: LUXURY_EASE },
+            transition: { duration: curtainDur, ease: easings.smooth },
           }}
         >
-          {/* Curved SVG top edge */}
           <svg
             className="absolute -top-12 left-0 w-full h-12 text-[#EDBB63]"
             viewBox="0 0 1440 60"
@@ -87,7 +84,6 @@ export default function PageTransition({ children }) {
             <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" />
           </svg>
 
-          {/* Page title mask reveal */}
           <div className="overflow-hidden px-6 text-center">
             <motion.span
               className="block font-serif text-4xl md:text-6xl font-semibold text-white tracking-[-0.02em]"
@@ -95,12 +91,12 @@ export default function PageTransition({ children }) {
               animate={{
                 y: "-100%",
                 opacity: 0,
-                transition: { duration: 0.35, delay: 0.25, ease: LUXURY_EASE },
+                transition: { duration: 0.25, delay: holdDelay - 0.08, ease: easings.smooth },
               }}
               exit={{
                 y: "0%",
                 opacity: 1,
-                transition: { duration: 0.4, delay: 0.15, ease: LUXURY_EASE },
+                transition: { duration: 0.25, delay: 0.08, ease: easings.smooth },
               }}
             >
               {pageTitle}
@@ -108,17 +104,18 @@ export default function PageTransition({ children }) {
           </div>
         </motion.div>
 
-        {/* Page content entrance */}
+        {/* Page content: old scales down 0.98 + fades, new enters with fadeUp */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{
             opacity: 1,
             y: 0,
-            transition: { duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.45, delay: holdDelay + 0.12, ease: easings.premium },
           }}
           exit={{
             opacity: 0,
-            transition: { duration: 0.25 },
+            scale: 0.98,
+            transition: { duration: 0.25, ease: easings.premium },
           }}
         >
           {children}

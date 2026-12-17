@@ -117,6 +117,16 @@ export default function PageHero({
           )}
         </h1>
 
+        {/* Gold line drawing under title */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.75, delay: 0.6, ease: REVEAL_EASE }}
+          className={`mt-4 h-[2px] w-24 origin-left bg-gold-gradient ${
+            isLeft ? "mx-auto md:mx-0" : "mx-auto"
+          }`}
+        />
+
         {/* Subtitle */}
         <motion.p
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}

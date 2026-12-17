@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { LenisProvider } from "./hooks/useLenis";
+import CustomCursor from "./components/CustomCursor";
 import Footer from "./components/Footer";
 import MobileActionBar from "./components/MobileActionBar";
 import Navbar from "./components/Navbar";
@@ -51,6 +52,7 @@ export default function App() {
         {/* Faint paper-grain overlay */}
         <div className="paper-grain" aria-hidden="true" />
 
+        <CustomCursor />
         <ScrollProgress />
         <Preloader />
         <Navbar />

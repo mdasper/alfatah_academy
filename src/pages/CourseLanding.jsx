@@ -102,7 +102,7 @@ export default function CourseLanding() {
               <input type="tel" placeholder="Phone (+91 10-digit) *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputBase} />
               {errors.phone && <p className="text-xs text-red-600">{errors.phone}</p>}
               <input type="email" placeholder="Email (Optional)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputBase} />
-              <Button type="submit" variant="primary" disabled={submitting} className="w-full">
+              <Button type="submit" variant="primary" disabled={submitting} data-cta="course-landing-submit" className="w-full">
                 {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</> : "Enquire Now"}
               </Button>
             </form>

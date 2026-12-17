@@ -30,7 +30,7 @@ export default function LanguagesSection() {
                     />
                   </div>
                   <p
-                    className="mt-4 font-serif text-2xl font-bold text-[var(--primary)]"
+                    className="mt-4 font-serif text-2xl font-bold text-[var(--primary)] transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_12px_rgba(217,150,43,0.45)]"
                     dir={lang.dir}
                     lang={lang.lang}
                   >

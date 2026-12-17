@@ -1,5 +1,11 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BookOpen, HeartHandshake, Users } from "lucide-react";
+import { useReducedMotion } from "../../lib/motion";
 import Reveal from "../../components/Reveal";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PILLARS = [
   {
@@ -23,12 +29,37 @@ const PILLARS = [
 ];
 
 export default function VisionMission() {
+  const lineRef = useRef(null);
+  const wrapRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReducedMotion || !lineRef.current || !wrapRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: "top 75%",
+            end: "bottom 75%",
+            scrub: true,
+          },
+        }
+      );
+    }, wrapRef);
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
+
   return (
     <section
       className="relative w-full py-16 md:py-24 px-[clamp(16px,4vw,64px)] text-[var(--on-dark)]"
       style={{ background: "linear-gradient(180deg, #1F1812 0%, #2B2118 100%)" }}
     >
-      <div className="mx-auto max-w-[1680px]">
+      <div className="mx-auto max-w-[1200px]">
         <div className="text-center">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--primary-light)]">
             🎓 How We Teach
@@ -39,28 +70,38 @@ export default function VisionMission() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PILLARS.map((p, idx) => {
-            const Icon = p.icon;
-            return (
-              <Reveal key={p.number} delay={idx * 0.08}>
-                <div className="h-full rounded-[24px] border border-[var(--dark-border)] bg-[var(--dark-card)] p-8 shadow-[var(--shadow-lg)]">
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-gradient text-white">
-                      <Icon className="h-5 w-5" />
+        <div ref={wrapRef} className="relative mt-14 pl-8 md:pl-12">
+          {/* Vertical gold line drawing on scroll */}
+          <div className="absolute top-0 bottom-0 left-3 w-[2px] bg-white/10">
+            <div ref={lineRef} className="h-full w-full origin-top bg-gold-gradient" />
+          </div>
+
+          <div className="space-y-8">
+            {PILLARS.map((p, idx) => {
+              const Icon = p.icon;
+              return (
+                <div key={p.number} className="relative">
+                  <span className="absolute -left-8 md:-left-12 top-7 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#1F1812] bg-gold-gradient shadow-[var(--shadow-glow)]" />
+                  <Reveal delay={idx * 0.08}>
+                    <div className="rounded-[24px] border border-[var(--dark-border)] bg-[var(--dark-card)] p-8 shadow-[var(--shadow-lg)]">
+                      <div className="flex items-center justify-between">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-gradient text-white">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span className="font-serif text-4xl font-bold text-[var(--primary)]/25">
+                          {p.number}
+                        </span>
+                      </div>
+                      <h3 className="mt-5 font-serif text-2xl font-semibold text-white">
+                        {p.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-[var(--on-dark-muted)]">{p.text}</p>
                     </div>
-                    <span className="font-serif text-4xl font-bold text-[var(--primary)]/25">
-                      {p.number}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-serif text-2xl font-semibold text-white">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-[var(--on-dark-muted)]">{p.text}</p>
+                  </Reveal>
                 </div>
-              </Reveal>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

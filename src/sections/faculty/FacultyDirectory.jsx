@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { siteContent } from "../../data/content";
-import Reveal from "../../components/Reveal";
+import { easings } from "../../lib/motion";
 
 export default function FacultyDirectory() {
   const [activeDept, setActiveDept] = useState("All");
@@ -26,31 +27,53 @@ export default function FacultyDirectory() {
           </h2>
         </div>
 
-        {/* Department Chips */}
+        {/* Sliding Tab Indicator */}
         <div className="mt-10 flex flex-wrap justify-center gap-2">
-          {siteContent.facultyDepartments.map((dept) => (
-            <button
-              key={dept}
-              type="button"
-              onClick={() => setActiveDept(dept)}
-              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
-                activeDept === dept
-                  ? "bg-gold-gradient text-white"
-                  : "border border-[var(--dark-border)] bg-[var(--dark-card)] text-[var(--on-dark)] hover:border-[var(--primary)]"
-              }`}
-            >
-              {dept}
-            </button>
-          ))}
+          {siteContent.facultyDepartments.map((dept) => {
+            const isActive = activeDept === dept;
+            return (
+              <button
+                key={dept}
+                type="button"
+                onClick={() => setActiveDept(dept)}
+                className={`relative rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+                  isActive
+                    ? "text-white"
+                    : "border border-[var(--dark-border)] bg-[var(--dark-card)] text-[var(--on-dark)] hover:border-[var(--primary)]"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="faculty-dept-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gold-gradient"
+                  />
+                )}
+                <span className="relative z-10">{dept}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Faculty Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {filtered.map((m, idx) => (
-            <Reveal key={m.id} delay={idx * 0.04}>
-              <div className="flex h-full flex-col justify-between rounded-[24px] border border-[var(--dark-border)] bg-[var(--dark-card)] p-6 shadow-[var(--shadow-lg)]">
+        {/* Faculty Cards with AnimatePresence popLayout & rotating gold ring */}
+        <motion.div layout className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((m) => (
+              <motion.div
+                key={m.id}
+                layout
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.35, ease: easings.premium }}
+                className="group flex h-full flex-col justify-between rounded-[24px] border border-[var(--dark-border)] bg-[var(--dark-card)] p-6 shadow-[var(--shadow-lg)] transition-transform duration-300 hover:-translate-y-1.5"
+              >
                 <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold-gradient font-serif text-lg font-bold text-white">
+                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold-gradient font-serif text-lg font-bold text-white">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -inset-1 rounded-full border border-dashed border-[var(--primary)]/60 animate-[spin_14s_linear_infinite]"
+                    />
                     {m.initials}
                   </div>
                   <div>
@@ -70,10 +93,10 @@ export default function FacultyDirectory() {
                     Faculty profiles coming soon
                   </span>
                 )}
-              </div>
-            </Reveal>
-          ))}
-        </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
