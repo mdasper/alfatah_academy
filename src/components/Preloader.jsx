@@ -34,12 +34,12 @@ export default function Preloader() {
       setShouldRender(false);
     };
 
-    if (prefersReducedMotion || isMobile) {
+    if (prefersReducedMotion) {
       const ctx = gsap.context(() => {
         gsap.to(rootRef.current, {
           opacity: 0,
-          duration: 0.45,
-          delay: isMobile ? 0.9 : 0.15,
+          duration: 0.4,
+          delay: 0.15,
           ease: "power2.out",
           onComplete: finishIntro,
         });

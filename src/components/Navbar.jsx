@@ -248,8 +248,16 @@ export default function Navbar() {
                 y: 0,
                 transition: { duration: 0.5, delay: 0.45, ease: easings.premium },
               }}
-              className="relative z-10 border-t border-[var(--dark-border)] pt-6"
+              className="relative z-10 border-t border-[var(--dark-border)] pt-6 space-y-5"
             >
+              <Button
+                to={siteContent.navCta.path}
+                onClick={(e) => handleNavClick(e, siteContent.navCta.path)}
+                variant="primary"
+                className="w-full"
+              >
+                {siteContent.navCta.label}
+              </Button>
               <div className="flex flex-col gap-2.5 text-sm text-[var(--on-dark-muted)]">
                 {siteContent.contact.phone && (
                   <span className="flex items-center gap-2">

@@ -164,7 +164,7 @@ export default function HeroSection() {
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
       aria-label="Alfath Online Tutoring Private Limited Highlights"
-      className="relative flex min-h-[100dvh] min-h-[640px] w-full items-center overflow-hidden bg-[#1F1812] pt-28 pb-24"
+      className="relative flex min-h-[100dvh] min-h-[600px] w-full items-center overflow-hidden bg-[#1F1812] pt-24 pb-28 sm:pt-28 sm:pb-24"
     >
       {/* Background Slides: Crossfade + Clip-Path Wipe + Ken Burns 1.0 -> 1.08 (7s) */}
       <AnimatePresence mode="sync">
@@ -315,7 +315,7 @@ export default function HeroSection() {
             </Button>
           </motion.div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div className="mt-8 hidden sm:flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             {TRUST_CHIPS.map((chip) => (
               <span
                 key={chip}
