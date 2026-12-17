@@ -1,5 +1,6 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { siteContent } from "./data/content";
 import { LenisProvider } from "./hooks/useLenis";
 import CustomCursor from "./components/CustomCursor";
 import Footer from "./components/Footer";
@@ -20,6 +21,17 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function AnimatedRoutes() {
   const location = useLocation();
+
+  useEffect(() => {
+    const titles = {
+      "/": `${siteContent.brand.name} — Online Tuition Grade 4 to 12`,
+      "/about": `About | ${siteContent.brand.name}`,
+      "/courses": `Courses & Programmes | ${siteContent.brand.name}`,
+      "/faculty": `Faculty & Departments | ${siteContent.brand.name}`,
+      "/contact": `Contact & Enquiry | ${siteContent.brand.name}`,
+    };
+    document.title = titles[location.pathname] || `${siteContent.brand.name}`;
+  }, [location.pathname]);
 
   return (
     <PageTransition>

@@ -99,11 +99,18 @@ export default function HeroSection() {
   const prevSlide = () =>
     setActive((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
 
-  // Autoplay 6s
+  // Autoplay 6s (paused on hover, reduced motion, off-screen, or hidden tab)
   useEffect(() => {
-    if (paused || prefersReducedMotion || !inView) return;
+    if (paused || prefersReducedMotion || !inView || document.hidden) return;
     const timer = setInterval(nextSlide, 6000);
-    return () => clearInterval(timer);
+    const onVis = () => {
+      if (document.hidden) clearInterval(timer);
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVis);
+    };
   }, [paused, active, prefersReducedMotion, inView]);
 
   // Pause particles when off-screen
@@ -182,6 +189,7 @@ export default function HeroSection() {
             alt={slide.alt}
             width="1600"
             height="1066"
+            fetchPriority={active === 0 ? "high" : "auto"}
             initial={prefersReducedMotion ? false : { scale: 1 }}
             animate={prefersReducedMotion ? undefined : { scale: 1.08 }}
             transition={{ duration: 7, ease: "linear" }}
