@@ -308,7 +308,7 @@ export default function Footer() {
         </div>
 
         {/* Sign-off & Bottom Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--dark-border)] pt-6 text-xs text-[var(--on-dark-muted)] lg:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--dark-border)] pt-6 text-center text-xs text-[var(--on-dark-muted)] lg:flex-row lg:text-left">
           <p>{siteContent.brand.copyright}</p>
           <p className="font-serif italic text-sm text-[var(--primary-light)] text-center">
             {siteContent.brand.signOff}
