@@ -196,10 +196,10 @@ export default function Footer() {
       </div>
 
       {/* Main 12-Column Dark Footer */}
-      <div className="relative z-10 mx-auto max-w-[1680px] px-[clamp(16px,4vw,64px)] pt-16 pb-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto max-w-[1680px] px-[clamp(16px,4vw,64px)] pt-16 pb-24 lg:pb-10">
+        <div className="grid grid-cols-1 gap-10 text-center md:grid-cols-2 md:text-left lg:grid-cols-12">
           {/* Column 1: Brand (4 cols) */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 flex flex-col items-center md:items-start">
             <Link to="/" className="inline-flex items-center gap-3">
               <img
                 src={siteContent.brand.logo}
@@ -288,18 +288,18 @@ export default function Footer() {
             </ul>
             <ul className="mt-5 space-y-2.5 border-t border-[var(--dark-border)] pt-4 text-sm text-[var(--on-dark-muted)]">
               {siteContent.contact.phone && (
-                <li className="flex items-center gap-2.5">
+                <li className="flex items-center justify-center gap-2.5 md:justify-start">
                   <Phone className="h-4 w-4 shrink-0 text-[var(--primary)]" />
                   <span>{siteContent.contact.phone}</span>
                 </li>
               )}
               {siteContent.contact.email && (
-                <li className="flex items-center gap-2.5">
+                <li className="flex items-center justify-center gap-2.5 md:justify-start">
                   <Mail className="h-4 w-4 shrink-0 text-[var(--primary)]" />
                   <span>{siteContent.contact.email}</span>
                 </li>
               )}
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-center justify-center gap-2.5 md:justify-start">
                 <Globe className="h-4 w-4 shrink-0 text-[var(--primary)]" />
                 <span>{siteContent.contact.modeLabel}</span>
               </li>
