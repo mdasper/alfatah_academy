@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { siteContent } from "./data/content";
 import { LenisProvider } from "./hooks/useLenis";
-import CustomCursor from "./components/CustomCursor";
 import Footer from "./components/Footer";
 import MobileActionBar from "./components/MobileActionBar";
 import Navbar from "./components/Navbar";
@@ -79,7 +78,6 @@ function AppShell() {
         Skip to content
       </a>
       <div className="paper-grain" aria-hidden="true" />
-      <CustomCursor />
       <ScrollProgress />
       <Preloader />
       <Navbar />

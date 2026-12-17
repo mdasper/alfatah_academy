@@ -314,28 +314,6 @@ export default function Footer() {
             {siteContent.brand.signOff}
           </p>
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[var(--dark-card)] text-white shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
-            >
-              <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
-                <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(217,150,43,0.22)" strokeWidth="2" />
-                <circle
-                  cx="22"
-                  cy="22"
-                  r="20"
-                  fill="none"
-                  stroke="#D9962B"
-                  strokeWidth="2"
-                  strokeDasharray={125.6}
-                  strokeDashoffset={125.6 * (1 - scrollPct)}
-                  strokeLinecap="round"
-                />
-              </svg>
-              <ArrowUp className="relative z-10 h-4 w-4 text-[var(--primary-light)]" />
-            </button>
             <CreditBadge />
           </div>
         </div>

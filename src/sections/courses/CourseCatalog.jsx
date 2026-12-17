@@ -45,7 +45,7 @@ export default function CourseCatalog() {
       <div className="mx-auto max-w-[1680px]">
         {/* Filter & Search Bar */}
         <div className="flex flex-col gap-3 rounded-[24px] border border-[rgba(217,150,43,0.22)] bg-white/90 p-3 shadow-[var(--shadow-md)] lg:flex-row lg:items-center lg:justify-between">
-          <div role="tablist" aria-label="Programme Categories" className="flex flex-wrap gap-1.5">
+          <div role="tablist" aria-label="Programme Categories" className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:justify-start">
             {TABS.map((tab) => {
               const isActive = activeTab === tab;
               return (

@@ -327,19 +327,8 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Decorative Floating Chips (Desktop only) */}
-        <div ref={chipsParallaxRef} className="hidden lg:flex lg:col-span-4 flex-col items-end gap-4">
-          {FLOATING_CHIPS.map((c) => (
-            <motion.div
-              key={c.label}
-              animate={prefersReducedMotion ? undefined : { y: [-6, 6, -6] }}
-              transition={{ duration: 4.5, delay: c.delay, repeat: Infinity, ease: "easeInOut" }}
-              className={`${c.offset} rounded-full border border-white/25 bg-white/12 px-5 py-2.5 text-xs font-semibold tracking-wide text-white shadow-[var(--shadow-md)] backdrop-blur-md`}
-            >
-              {c.label}
-            </motion.div>
-          ))}
-        </div>
+        {/* Right side left open so the hero photography breathes cleanly */}
+        <div className="hidden lg:block lg:col-span-4" aria-hidden="true" />
       </motion.div>
 
       {/* Bottom Controls: Numbered Progress Bars (01 / 04) + Scroll Cue + Arrows */}
