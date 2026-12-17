@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUp, Globe, Mail, Phone } from "lucide-react";
 import { siteContent } from "../data/content";
 import { useLenis } from "../hooks/useLenis";
 import Button from "./Button";
 import Reveal from "./Reveal";
+import SplitText from "./SplitText";
 
 const PER_PAGE_CTA = {
   "/": {
@@ -60,7 +61,7 @@ function CreditBadge() {
       href="https://11-11-digital-solution.vercel.app/"
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 group"
+      className="btn-shine inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 group"
     >
       <span className="text-[11px] uppercase tracking-wider text-white/60">
         Crafted by
@@ -129,7 +130,17 @@ function SocialIcon({ name }) {
 export default function Footer() {
   const location = useLocation();
   const { lenis } = useLenis();
+  const [scrollPct, setScrollPct] = useState(0);
   const cta = PER_PAGE_CTA[location.pathname] || PER_PAGE_CTA["/"];
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(docH > 0 ? Math.min(1, window.scrollY / docH) : 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const scrollToTop = () => {
     if (lenis) lenis.scrollTo(0);
@@ -152,7 +163,7 @@ export default function Footer() {
                 {cta.eyebrow}
               </span>
               <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[var(--on-dark)]">
-                {cta.heading}
+                <SplitText text={cta.heading} mode="words" stagger={0.05} />
               </h2>
               <p className="mt-3 max-w-xl text-sm sm:text-base text-[var(--on-dark-muted)]">
                 {cta.subtext}
@@ -307,9 +318,23 @@ export default function Footer() {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-gradient text-white shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
+              className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[var(--dark-card)] text-white shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
             >
-              <ArrowUp className="h-4 w-4" />
+              <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(217,150,43,0.22)" strokeWidth="2" />
+                <circle
+                  cx="22"
+                  cy="22"
+                  r="20"
+                  fill="none"
+                  stroke="#D9962B"
+                  strokeWidth="2"
+                  strokeDasharray={125.6}
+                  strokeDashoffset={125.6 * (1 - scrollPct)}
+                  strokeLinecap="round"
+                />
+              </svg>
+              <ArrowUp className="relative z-10 h-4 w-4 text-[var(--primary-light)]" />
             </button>
             <CreditBadge />
           </div>

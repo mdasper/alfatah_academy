@@ -99,6 +99,17 @@
     outline: 2px solid var(--primary);
     outline-offset: 3px;
   }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1F1812;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D9962B;
+    border-radius: 999px;
+  }
 }
 
 /* Editorial gold italic accent */
