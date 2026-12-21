@@ -5,12 +5,12 @@ const DIRECTORS = [
   {
     name: "Kader Mohaideen Niyazi Asma Aheth",
     role: "Founder & Director",
-    image: "/images/director-asma.jpg",
+    image: "/images/director-asma.png",
   },
   {
     name: "Mohamed Farook Kader Mohaideen Niyazi",
     role: "Director",
-    image: "/images/director-farook.jpg",
+    image: "/images/director-farook.png",
   },
 ];
 
@@ -28,13 +28,13 @@ export default function FoundersAndLegal() {
           {DIRECTORS.map((director, idx) => (
             <Reveal key={director.name} delay={idx * 0.1}>
               <div className="flex flex-col items-center">
-                <div className="h-44 w-44 overflow-hidden rounded-full border-2 border-[rgba(217,150,43,0.45)] shadow-[var(--shadow-lg)] sm:h-52 sm:w-52">
+                <div className="h-44 w-44 overflow-hidden rounded-full border-2 border-[rgba(217,150,43,0.65)] ring-4 ring-[rgba(217,150,43,0.15)] shadow-[0_14px_36px_rgba(0,0,0,0.45)] sm:h-52 sm:w-52">
                   <SmartImage
                     src={director.image}
                     alt={director.name}
                     width="208"
                     height="208"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <h3 className="mt-6 max-w-xs font-serif text-xl font-semibold leading-snug text-white sm:text-2xl">
