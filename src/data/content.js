@@ -459,9 +459,9 @@ export const siteContent = {
       stats: [
         { value: 4, suffix: "", label: "Boards Supported", icon: "GraduationCap" },
         { value: 4, suffix: "", label: "Language Courses", icon: "Globe" },
-        { value: 6, suffix: "", label: "Special Courses", icon: "Trophy" },
+        { value: 7, suffix: "", label: "Special Courses", icon: "Trophy" },
         { value: 12, suffix: "", prefix: "4–", label: "Grades Covered", icon: "BookOpen" },
-        { value: 20, suffix: "+", label: "Educators (Confirm)", icon: "Users" },
+        { value: 40, suffix: "+", label: "Mentors & Educators", icon: "Users" },
       ],
     },
     about: {

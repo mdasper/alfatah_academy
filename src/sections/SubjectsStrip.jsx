@@ -63,6 +63,30 @@ export default function SubjectsStrip() {
             </motion.div>
           ))}
         </div>
+
+        {/* Language Courses: Tamil, Arabic, Hindi, French */}
+        <div className="mt-12">
+          <p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[var(--primary-dark)]">
+            Language Courses
+          </p>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {siteContent.languages.map((lang) => (
+              <Link
+                key={lang.id}
+                to={`/courses?programme=Language%20Courses`}
+                className="group relative flex items-center justify-between overflow-hidden rounded-[18px] border border-[rgba(217,150,43,0.3)] bg-[#2B2118] px-5 py-4 text-[var(--on-dark)] shadow-[var(--shadow-md)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--primary)]"
+              >
+                <div>
+                  <p className="font-serif text-lg font-semibold text-white">
+                    {lang.name}
+                  </p>
+                  <p className="text-xs text-[var(--primary-light)]">{lang.nativeName}</p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-[var(--primary-light)] transition-transform group-hover:translate-x-1" />
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
