@@ -74,15 +74,31 @@ export default function SubjectsStrip() {
               <Link
                 key={lang.id}
                 to={`/courses?programme=Language%20Courses`}
-                className="group relative flex items-center justify-between overflow-hidden rounded-[18px] border border-[rgba(217,150,43,0.3)] bg-[#2B2118] px-5 py-4 text-[var(--on-dark)] shadow-[var(--shadow-md)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--primary)]"
+                className="group relative block h-44 overflow-hidden rounded-[22px] border border-[rgba(217,150,43,0.3)] bg-[#2B2118] shadow-[var(--shadow-md)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)]"
               >
-                <div>
-                  <p className="font-serif text-lg font-semibold text-white">
-                    {lang.name}
-                  </p>
-                  <p className="text-xs text-[var(--primary-light)]">{lang.nativeName}</p>
+                <SmartImage
+                  src={lang.image}
+                  alt={lang.name}
+                  width="480"
+                  height="320"
+                  className="h-full w-full transition-transform duration-700 group-hover:scale-108"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#1F1812] via-[#1F1812]/55 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
+                  <div>
+                    <p className="font-serif text-xl font-semibold text-white">
+                      {lang.name}
+                    </p>
+                    <p className="text-xs text-[var(--primary-light)]">{lang.nativeName}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--primary-light)]">
+                    Explore{" "}
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[var(--primary-light)] transition-transform group-hover:translate-x-1" />
               </Link>
             ))}
           </div>
