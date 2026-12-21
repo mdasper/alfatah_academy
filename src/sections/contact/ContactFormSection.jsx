@@ -354,62 +354,67 @@ export default function ContactFormSection() {
           </div>
         </div>
 
-        {/* Right: Contact Cards with Copy Micro-Toast */}
+        {/* Right: Stacked Contact Cards + What Happens Next + WhatsApp */}
         <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="space-y-3.5">
             {siteContent.contact.phone && (
-              <Card className="h-full p-5">
+              <Card className="p-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-gradient text-white">
-                    <Phone className="h-5 w-5" />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--primary-light)]">Phone</p>
+                    <a href={`tel:${siteContent.contact.phone}`} className="mt-1 block text-sm font-semibold text-white hover:underline">
+                      {siteContent.contact.phone}
+                    </a>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopy(siteContent.contact.phone, "Phone")}
                     aria-label="Copy phone"
-                    className="rounded-full p-1.5 text-[var(--primary-light)] hover:bg-white/10"
+                    className="rounded-full p-2 text-[var(--primary-light)] hover:bg-white/10"
                   >
                     <Copy className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-[var(--on-dark-muted)]">Phone</p>
-                <a href={`tel:${siteContent.contact.phone}`} className="mt-1 block text-sm font-medium text-[var(--on-dark)] hover:underline">
-                  {siteContent.contact.phone}
-                </a>
               </Card>
             )}
 
             {siteContent.contact.email && (
-              <Card className="h-full p-5">
+              <Card className="p-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-gradient text-white">
-                    <Mail className="h-5 w-5" />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--primary-light)]">Email</p>
+                    <a href={`mailto:${siteContent.contact.email}`} className="mt-1 block text-sm font-semibold text-white break-all hover:underline">
+                      {siteContent.contact.email}
+                    </a>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopy(siteContent.contact.email, "Email")}
                     aria-label="Copy email"
-                    className="rounded-full p-1.5 text-[var(--primary-light)] hover:bg-white/10"
+                    className="rounded-full p-2 text-[var(--primary-light)] hover:bg-white/10"
                   >
                     <Copy className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-[var(--on-dark-muted)]">Email</p>
-                <a href={`mailto:${siteContent.contact.email}`} className="mt-1 block text-xs sm:text-sm font-medium text-[var(--on-dark)] break-all hover:underline">
-                  {siteContent.contact.email}
-                </a>
               </Card>
             )}
 
-            <Card className="sm:col-span-2 p-5 flex items-center gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-gradient text-white">
-                <Globe className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--on-dark-muted)]">Mode</p>
-                <p className="mt-0.5 text-sm font-medium text-[var(--on-dark)]">{siteContent.contact.modeLabel}</p>
-              </div>
+            <Card className="p-5">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--primary-light)]">Mode</p>
+              <p className="mt-1 text-sm font-semibold text-white">{siteContent.contact.modeLabel}</p>
             </Card>
+          </div>
+
+          {/* What happens next? */}
+          <div className="rounded-[24px] border border-[rgba(217,150,43,0.22)] bg-[var(--surface)] p-6 shadow-[var(--shadow-sm)]">
+            <h3 className="font-serif text-xl font-semibold text-[var(--heading)]">
+              What happens next?
+            </h3>
+            <ol className="mt-4 space-y-2.5 text-sm text-[var(--text)]">
+              <li><span className="font-semibold text-[var(--primary-dark)]">1.</span> Send your enquiry</li>
+              <li><span className="font-semibold text-[var(--primary-dark)]">2.</span> Our team calls you back</li>
+              <li><span className="font-semibold text-[var(--primary-dark)]">3.</span> Pick subject and class time</li>
+            </ol>
           </div>
 
           <a
@@ -417,17 +422,15 @@ export default function ContactFormSection() {
             target="_blank"
             rel="noopener noreferrer"
             data-cta="contact-whatsapp-card"
-            className="flex items-center justify-between rounded-[24px] border border-emerald-600/25 bg-emerald-50/90 p-6 shadow-[var(--shadow-sm)] transition-transform duration-300 hover:-translate-y-1"
+            className="flex items-center justify-between rounded-[24px] border border-emerald-600/25 bg-emerald-50/90 p-5 shadow-[var(--shadow-sm)] transition-transform duration-300 hover:-translate-y-0.5"
           >
-            <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white">
-                <MessageCircle className="h-6 w-6" />
-              </span>
-              <div>
-                <p className="font-serif text-lg font-semibold text-[var(--heading)]">Chat on WhatsApp</p>
-                <p className="text-xs text-emerald-800">Enquire directly with our team</p>
-              </div>
+            <div>
+              <p className="font-serif text-lg font-semibold text-[var(--heading)]">Chat on WhatsApp</p>
+              <p className="text-xs text-emerald-800">Enquire directly with our team</p>
             </div>
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-600 text-white">
+              <MessageCircle className="h-5 w-5" />
+            </span>
           </a>
         </div>
       </div>
