@@ -71,7 +71,7 @@ export default function Reviews() {
                   <video
                     src={video.src}
                     controls
-                    preload="metadata"
+                    preload="auto"
                     playsInline
                     onPlay={handlePlay}
                     className="h-full w-full object-contain"
