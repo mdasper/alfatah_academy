@@ -5,12 +5,12 @@ const DIRECTORS = [
   {
     name: "Kader Mohaideen Niyazi Asma Aheth",
     role: "Founder & Director",
-    image: "/images/director-asma.png",
+    image: "/images/director-asma.webp",
   },
   {
     name: "Mohamed Farook Kader Mohaideen Niyazi",
     role: "Director",
-    image: "/images/director-farook.png",
+    image: "/images/director-farook.webp",
   },
 ];
 
