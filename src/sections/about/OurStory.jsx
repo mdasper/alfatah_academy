@@ -11,7 +11,7 @@ export default function OurStory() {
           <div className="relative w-full max-w-[400px]">
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-[40px] shadow-[var(--shadow-lg)]">
               <SmartImage
-                src="/images/about-mission.webp"
+                src="/images/about-mission-tutor.jpg"
                 alt="Indian student learning online with a tutor at Alfath"
                 width="800"
                 height="1000"
