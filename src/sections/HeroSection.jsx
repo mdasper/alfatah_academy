@@ -57,7 +57,7 @@ const HERO_SLIDES = [
   },
 ];
 
-const TRUST_CHIPS = ["4 Boards", "4 Languages", "Grade 4 to 12", "20+ Educators"];
+const TRUST_CHIPS = ["4 Boards", "4 Languages", "Grade 4 to 12", "40+ Mentors"];
 
 const DUST_PARTICLES = Array.from({ length: 20 }, (_, i) => ({
   id: i,
@@ -71,7 +71,7 @@ const DUST_PARTICLES = Array.from({ length: 20 }, (_, i) => ({
 const FLOATING_CHIPS = [
   { label: "Grade 4–12", delay: 0, offset: "mr-0" },
   { label: "CBSE · ICSE · IGCSE", delay: 0.8, offset: "mr-10" },
-  { label: "20+ Educators", delay: 1.5, offset: "mr-4" },
+  { label: "40+ Mentors", delay: 1.5, offset: "mr-4" },
 ];
 
 export default function HeroSection() {

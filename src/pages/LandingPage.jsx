@@ -200,7 +200,7 @@ export default function LandingPage({ routeKey }) {
         {/* b) TRUST STRIP (LIGHT) */}
         <section className="w-full bg-[var(--bg)] py-12 px-[clamp(16px,4vw,64px)]">
           <div className="mx-auto grid max-w-[1680px] grid-cols-2 gap-4 lg:grid-cols-4">
-            {["Grade 4–12", "4 Major Boards", "20+ Educators", "100% Online"].map((item) => (
+            {["Grade 4–12", "4 Major Boards", "40+ Mentors", "100% Online"].map((item) => (
               <Card key={item} className="p-5 text-center">
                 <p className="font-serif text-xl font-semibold text-white">{item}</p>
               </Card>

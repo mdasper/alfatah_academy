@@ -482,7 +482,7 @@ export const siteContent = {
         titleBefore: "Our",
         titleAccent: "Experienced",
         titleAfter: "Faculty",
-        subtitle: "20+ dedicated educators delivering personalised academic support.",
+        subtitle: "40+ dedicated mentors & educators delivering personalised academic support.",
       },
     },
     contact: {

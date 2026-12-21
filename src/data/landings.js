@@ -7,9 +7,9 @@ export const landingsConfig = {
     eyebrow: "Online | Grade 4 to 12",
     headline: "Quality Online Education for Grade 4 to 12",
     subheadline:
-      "Structured online learning programmes across CBSE, Tamil Nadu State Board, ICSE, and IGCSE, guided by 20+ experienced educators.",
+      "Structured online learning programmes across CBSE, Tamil Nadu State Board, ICSE, and IGCSE, guided by 40+ experienced mentors.",
     heroImage: "/images/online-laptop.webp",
-    chips: ["Grade 4 to 12", "4 Major Boards", "20+ Educators"],
+    chips: ["Grade 4 to 12", "4 Major Boards", "40+ Mentors"],
     benefits: [
       "Structured online programmes aligned with your school board",
       "Personalised academic support tailored to each student",
@@ -90,7 +90,7 @@ export const landingsConfig = {
     headline: "ICSE Online Tuition With Personalised Support",
     subheadline: "Structured online guidance tailored to ICSE curriculum standards.",
     heroImage: "/images/hero-classroom.webp",
-    chips: ["ICSE Curriculum", "Grade 4 to 12", "20+ Educators"],
+    chips: ["ICSE Curriculum", "Grade 4 to 12", "40+ Mentors"],
     benefits: [
       "Structured ICSE-aligned lessons",
       "Experienced subject faculty",
@@ -299,12 +299,12 @@ export const landingsConfig = {
   faculty: {
     slug: "faculty",
     seoTitle: "Experienced Online Faculty | Alfath",
-    metaDescription: "Learn from 20+ experienced online educators across Grade 4 to 12.",
-    eyebrow: "20+ Educators",
+    metaDescription: "Learn from 40+ experienced online mentors across Grade 4 to 12.",
+    eyebrow: "40+ Mentors",
     headline: "Learn With Our Experienced Faculty",
     subheadline: "Dedicated educators delivering structured online programmes and personalised academic support.",
     heroImage: "/images/teacher-students.webp",
-    chips: ["20+ Educators", "Grade 4 to 12", "Personalised Support"],
+    chips: ["40+ Mentors", "Grade 4 to 12", "Personalised Support"],
     benefits: [
       "Structured lessons across 4 major boards",
       "Dedicated subject departments",

@@ -5,7 +5,7 @@ const PROMISES = [
     number: "01",
     emoji: "🎯",
     title: "Quality",
-    text: "20+ vetted subject specialists delivering concept-first lessons.",
+    text: "40+ vetted subject specialists delivering concept-first lessons.",
   },
   {
     number: "02",

@@ -320,7 +320,12 @@ export default function Footer() {
 
         {/* Sign-off & Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--dark-border)] pt-6 text-center text-xs text-[var(--on-dark-muted)] lg:flex-row lg:text-left">
-          <p>{siteContent.brand.copyright}</p>
+          <div>
+            <p>{siteContent.brand.copyright}</p>
+            <p className="mt-1 text-[11px] text-[var(--on-dark-muted)]/80">
+              Registered Private Limited Company &bull; CIN: U85500TN2026PTC198249
+            </p>
+          </div>
           <p className="font-serif italic text-sm text-[var(--primary-light)] text-center">
             {siteContent.brand.signOff}
           </p>
