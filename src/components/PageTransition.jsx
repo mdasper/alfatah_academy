@@ -12,7 +12,9 @@ const ROUTE_TITLES = {
   "/about": siteContent.pages.about.title,
   "/courses": siteContent.pages.courses.title,
   "/faculty": siteContent.pages.faculty.title,
+  "/reviews": "Reviews",
   "/contact": siteContent.pages.contact.title,
+  "/privacy": "Privacy Policy",
 };
 
 export default function PageTransition({ children }) {
