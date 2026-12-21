@@ -66,6 +66,9 @@ export default function LandingLayout({ children }) {
             <a href={`tel:${siteContent.contact.phone}`} className="hover:text-[var(--primary-light)]">
               {siteContent.contact.phone}
             </a>
+            <Link to="/privacy" className="underline hover:text-[var(--primary-light)]">
+              Privacy Policy
+            </Link>
             <Link to="/" className="underline hover:text-[var(--primary-light)]">
               Visit full website
             </Link>

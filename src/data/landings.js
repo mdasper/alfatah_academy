@@ -318,5 +318,5 @@ export const landingsConfig = {
 };
 
 export function getLandingConfig(key) {
-  return landingsConfig[key] || landingsConfig.admissions;
+  return landingsConfig[key] || null;
 }

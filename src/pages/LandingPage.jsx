@@ -3,11 +3,13 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { CheckCircle2, Loader2, Plus } from "lucide-react";
 import { getLandingConfig } from "../data/landings";
 import { siteContent } from "../data/content";
+import { buildWhatsAppEnquiryUrl } from "../utils/whatsapp";
 import Button from "../components/Button";
 import Card from "../components/Card";
 import LandingLayout from "../components/LandingLayout";
 import SplitText from "../components/SplitText";
 import SmartImage from "../components/SmartImage";
+import NotFound from "./NotFound";
 
 const GRADES = Array.from({ length: 9 }, (_, i) => `Grade ${i + 4}`);
 
@@ -30,6 +32,7 @@ export default function LandingPage({ routeKey }) {
     phone: "",
     grade: "",
     email: "",
+    consent: false,
     botField: "",
   });
   const [showMore, setShowMore] = useState(false);
@@ -39,6 +42,7 @@ export default function LandingPage({ routeKey }) {
 
   // Set SEO title, meta description & noindex, follow
   useEffect(() => {
+    if (!config) return;
     document.title = config.seoTitle;
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) {
@@ -50,7 +54,11 @@ export default function LandingPage({ routeKey }) {
     return () => {
       if (robots) robots.content = "index, follow";
     };
-  }, [config.seoTitle]);
+  }, [config]);
+
+  if (!config) {
+    return <NotFound />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -62,36 +70,24 @@ export default function LandingPage({ routeKey }) {
       errs.phone = "Enter valid 10-digit phone (+91)";
     }
     if (!form.grade) errs.grade = "Select grade";
+    if (!form.consent) errs.consent = "Please confirm consent before submitting";
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
     }
 
     setSubmitting(true);
-    const payload = {
+    const waUrl = buildWhatsAppEnquiryUrl({
       ...form,
-      ...config.formDefaults,
-      landingSlug: config.slug,
-      utm_source: searchParams.get("utm_source") || "",
-      utm_medium: searchParams.get("utm_medium") || "",
-      utm_campaign: searchParams.get("utm_campaign") || "",
-      utm_content: searchParams.get("utm_content") || "",
-      fbclid: searchParams.get("fbclid") || "",
-      gclid: searchParams.get("gclid") || "",
-      referrer: document.referrer || "",
-      timestamp: new Date().toISOString(),
-    };
+      course: config.headline || config.slug,
+      programme: config.formDefaults?.programme,
+      board: config.formDefaults?.board,
+      src: `LP: ${config.slug}`,
+    });
+    window.open(waUrl, "_blank", "noopener,noreferrer");
 
-    try {
-      await fetch(siteContent.pages.contact.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      }).catch(() => {});
-    } finally {
-      setSubmitting(false);
-      navigate(`/thank-you?src=${encodeURIComponent(config.slug)}`);
-    }
+    setSubmitting(false);
+    navigate(`/thank-you?src=${encodeURIComponent(config.slug)}`, { state: { waUrl } });
   };
 
   const inputCls =
@@ -143,11 +139,11 @@ export default function LandingPage({ routeKey }) {
                 <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
                   <input type="text" value={form.botField} onChange={(e) => setForm({ ...form, botField: e.target.value })} className="hidden" tabIndex={-1} autoComplete="off" />
                   <div>
-                    <input type="text" placeholder="Student Name *" autoComplete="name" value={form.studentName} onChange={(e) => setForm({ ...form, studentName: e.target.value })} className={inputCls} />
+                    <input type="text" maxLength={80} placeholder="Student Name *" autoComplete="name" value={form.studentName} onChange={(e) => setForm({ ...form, studentName: e.target.value })} className={inputCls} />
                     {errors.studentName && <p className="mt-1 text-xs text-red-700">{errors.studentName}</p>}
                   </div>
                   <div>
-                    <input type="tel" inputMode="numeric" autoComplete="tel" placeholder="Phone (+91 10-digit) *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputCls} />
+                    <input type="tel" inputMode="numeric" autoComplete="tel" maxLength={15} placeholder="Phone (+91 10-digit) *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputCls} />
                     {errors.phone && <p className="mt-1 text-xs text-red-700">{errors.phone}</p>}
                   </div>
                   <div>
@@ -159,11 +155,38 @@ export default function LandingPage({ routeKey }) {
                   </div>
 
                   {showMore && (
-                    <input type="email" placeholder="Email (Optional)" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputCls} />
+                    <input type="email" maxLength={120} placeholder="Email (Optional)" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputCls} />
                   )}
                   <button type="button" onClick={() => setShowMore((s) => !s)} className="text-xs font-medium text-[var(--primary-dark)] underline">
                     {showMore ? "Hide extra details" : "+ More details (Optional)"}
                   </button>
+
+                  <div>
+                    <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text)] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={form.consent}
+                        onChange={(e) => {
+                          setForm({ ...form, consent: e.target.checked });
+                          setErrors((prev) => ({ ...prev, consent: "" }));
+                        }}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--primary)]"
+                      />
+                      <span>
+                        I am the parent or legal guardian, or a student aged 18 or above, and I consent to Alfath Online Tutoring using these details to respond to my enquiry (
+                        <a
+                          href="/privacy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-[var(--primary-dark)] underline underline-offset-2"
+                        >
+                          Privacy Policy
+                        </a>
+                        ).
+                      </span>
+                    </label>
+                    {errors.consent && <p className="mt-1 text-xs text-red-600">{errors.consent}</p>}
+                  </div>
 
                   <Button type="submit" variant="primary" disabled={submitting} data-cta={`lp-submit-${config.slug}`} className="w-full">
                     {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</> : "Enquire Now"}

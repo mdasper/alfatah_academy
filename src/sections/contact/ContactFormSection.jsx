@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, Copy, Globe, Loader2, Mail, MessageCircle, Phone } from "lucide-react";
 import { siteContent } from "../../data/content";
+import { buildWhatsAppEnquiryUrl } from "../../utils/whatsapp";
 import { easings } from "../../lib/motion";
 import Button from "../../components/Button";
 import Card from "../../components/Card";
@@ -62,7 +63,6 @@ function GoldConfetti() {
 
 export default function ContactFormSection() {
   const [searchParams] = useSearchParams();
-  const endpoint = siteContent.pages.contact.formEndpoint;
 
   const [form, setForm] = useState({
     studentName: "",
@@ -74,12 +74,14 @@ export default function ContactFormSection() {
     programme: "School Tuition",
     subjectOrCourse: "",
     message: "",
+    consent: false,
     botField: "",
   });
 
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [lastWaUrl, setLastWaUrl] = useState("");
   const [copiedToast, setCopiedToast] = useState("");
 
   useEffect(() => {
@@ -125,38 +127,22 @@ export default function ContactFormSection() {
       newErrors.phone = "Enter a valid 10-digit Indian phone number (+91)";
     }
     if (!form.grade) newErrors.grade = "Select a grade";
+    if (!form.consent) newErrors.consent = "Please confirm consent before submitting";
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
 
     setSubmitting(true);
-    const lines = [
-      `*New Admission Enquiry — ${siteContent.brand.name}*`,
-      `• *Student Name:* ${form.studentName}`,
-      `• *Parent Name:* ${form.parentName}`,
-      `• *Phone:* ${form.phone}`,
-      form.email ? `• *Email:* ${form.email}` : null,
-      `• *Grade:* ${form.grade}`,
-      form.board ? `• *Board:* ${form.board}` : null,
-      `• *Programme:* ${form.programme}`,
-      form.subjectOrCourse ? `• *Subject / Course:* ${form.subjectOrCourse}` : null,
-      form.message ? `• *Message:* ${form.message}` : null,
-    ].filter(Boolean);
-
-    const waUrl = `https://wa.me/918610778845?text=${encodeURIComponent(lines.join("\n"))}`;
+    const waUrl = buildWhatsAppEnquiryUrl({
+      ...form,
+      src: "Contact Page",
+    });
     window.open(waUrl, "_blank", "noopener,noreferrer");
 
-    try {
-      await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(form),
-      }).catch(() => {});
-    } finally {
-      setSubmitting(false);
-      setSubmitted(true);
-    }
+    setLastWaUrl(waUrl);
+    setSubmitting(false);
+    setSubmitted(true);
   };
 
   const inputBase =
@@ -191,14 +177,14 @@ export default function ContactFormSection() {
                   <Check className="h-8 w-8" />
                 </div>
                 <h3 className="mt-5 font-serif text-2xl font-semibold text-[var(--heading)]">
-                  Thank you. Our team will contact you shortly.
+                  Press Send in WhatsApp to complete your enquiry.
                 </h3>
                 <p className="mt-2 text-xs text-[var(--muted)]">
                   Next: 1. We review your grade &amp; board → 2. Share batch options → 3. Start learning
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-4">
-                  <Button href={siteContent.contact.whatsappUrl} variant="primary" data-cta="contact-success-whatsapp">
-                    Follow up on WhatsApp
+                  <Button href={lastWaUrl || siteContent.contact.whatsappUrl} variant="primary" data-cta="contact-success-whatsapp">
+                    Open WhatsApp
                   </Button>
                   <button
                     type="button"
@@ -225,6 +211,7 @@ export default function ContactFormSection() {
                   <div>
                     <input
                       type="text"
+                      maxLength={80}
                       placeholder="Student Name *"
                       value={form.studentName}
                       onChange={(e) => {
@@ -238,6 +225,7 @@ export default function ContactFormSection() {
                   <div>
                     <input
                       type="text"
+                      maxLength={80}
                       placeholder="Parent / Guardian Name *"
                       value={form.parentName}
                       onChange={(e) => {
@@ -256,6 +244,7 @@ export default function ContactFormSection() {
                       type="tel"
                       inputMode="numeric"
                       autoComplete="tel"
+                      maxLength={15}
                       placeholder="Phone (+91 10-digit) *"
                       value={form.phone}
                       onChange={(e) => {
@@ -269,6 +258,7 @@ export default function ContactFormSection() {
                   <div>
                     <input
                       type="email"
+                      maxLength={120}
                       placeholder="Email (Optional)"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -333,11 +323,39 @@ export default function ContactFormSection() {
 
                 <textarea
                   rows={3}
+                  maxLength={500}
                   placeholder="Message (Optional)"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   className={`${inputBase} py-3 resize-none`}
                 />
+
+                <div>
+                  <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text)] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={form.consent}
+                      onChange={(e) => {
+                        setForm({ ...form, consent: e.target.checked });
+                        setErrors((prev) => ({ ...prev, consent: "" }));
+                      }}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--primary)]"
+                    />
+                    <span>
+                      I am the parent or legal guardian, or a student aged 18 or above, and I consent to Alfath Online Tutoring using these details to respond to my enquiry (
+                      <a
+                        href="/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--primary-dark)] underline underline-offset-2"
+                      >
+                        Privacy Policy
+                      </a>
+                      ).
+                    </span>
+                  </label>
+                  {errors.consent && <p className="mt-1 text-xs text-red-700">{errors.consent}</p>}
+                </div>
 
                 <Button type="submit" variant="primary" disabled={submitting} data-cta="contact-submit" className="w-full">
                   {submitting ? (

@@ -305,6 +305,9 @@ export default function Footer() {
             {siteContent.brand.signOff}
           </p>
           <div className="flex items-center gap-4">
+            <Link to="/privacy" className="underline underline-offset-4 hover:text-[var(--primary-light)]">
+              Privacy Policy
+            </Link>
             <CreditBadge />
           </div>
         </div>

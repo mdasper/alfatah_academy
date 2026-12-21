@@ -2,25 +2,32 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, Clock, Loader2 } from "lucide-react";
 import { getAllCatalogCourses, siteContent } from "../data/content";
+import { buildWhatsAppEnquiryUrl } from "../utils/whatsapp";
 import Button from "../components/Button";
 import SmartImage from "../components/SmartImage";
+import NotFound from "./NotFound";
 
 export default function CourseLanding() {
   const { slug } = useParams();
   const catalog = getAllCatalogCourses();
-  const course = catalog.find((c) => c.id === slug) || catalog[0];
-  const endpoint = siteContent.pages.contact.formEndpoint;
+  const course = catalog.find((c) => c.id === slug);
+
+  if (!course) {
+    return <NotFound />;
+  }
 
   const [form, setForm] = useState({
     studentName: "",
     parentName: "",
     phone: "",
     email: "",
+    consent: false,
     botField: "",
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [lastWaUrl, setLastWaUrl] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,21 +39,22 @@ export default function CourseLanding() {
     if (!(digits.length === 10 || (digits.length === 12 && digits.startsWith("91")))) {
       newErrors.phone = "Enter a valid 10-digit phone number";
     }
+    if (!form.consent) newErrors.consent = "Please confirm consent before submitting";
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
     setSubmitting(true);
-    try {
-      await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...form, course: course.title }),
-      }).catch(() => {});
-    } finally {
-      setSubmitting(false);
-      setSubmitted(true);
-    }
+    const waUrl = buildWhatsAppEnquiryUrl({
+      ...form,
+      course: course.title,
+      src: `Course: ${course.id}`,
+    });
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    setLastWaUrl(waUrl);
+    setSubmitting(false);
+    setSubmitted(true);
   };
 
   const inputBase =
@@ -90,18 +98,49 @@ export default function CourseLanding() {
             <div className="py-10 text-center">
               <CheckCircle2 className="mx-auto h-12 w-12 text-[var(--primary)]" />
               <h3 className="mt-4 font-serif text-2xl font-semibold text-[var(--heading)]">
-                Thank you. Our team will contact you shortly.
+                Press Send in WhatsApp to complete your enquiry.
               </h3>
+              <div className="mt-6 flex justify-center">
+                <Button href={lastWaUrl || siteContent.contact.whatsappUrl} variant="primary" data-cta="course-landing-whatsapp">
+                  Open WhatsApp
+                </Button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-              <input type="text" placeholder="Student Name *" value={form.studentName} onChange={(e) => setForm({ ...form, studentName: e.target.value })} className={inputBase} />
+              <input type="text" maxLength={80} placeholder="Student Name *" value={form.studentName} onChange={(e) => setForm({ ...form, studentName: e.target.value })} className={inputBase} />
               {errors.studentName && <p className="text-xs text-red-600">{errors.studentName}</p>}
-              <input type="text" placeholder="Parent / Guardian Name *" value={form.parentName} onChange={(e) => setForm({ ...form, parentName: e.target.value })} className={inputBase} />
+              <input type="text" maxLength={80} placeholder="Parent / Guardian Name *" value={form.parentName} onChange={(e) => setForm({ ...form, parentName: e.target.value })} className={inputBase} />
               {errors.parentName && <p className="text-xs text-red-600">{errors.parentName}</p>}
-              <input type="tel" inputMode="numeric" autoComplete="tel" placeholder="Phone (+91 10-digit) *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputBase} />
+              <input type="tel" inputMode="numeric" autoComplete="tel" maxLength={15} placeholder="Phone (+91 10-digit) *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputBase} />
               {errors.phone && <p className="text-xs text-red-600">{errors.phone}</p>}
-              <input type="email" placeholder="Email (Optional)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputBase} />
+              <input type="email" maxLength={120} placeholder="Email (Optional)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputBase} />
+              <div>
+                <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text)] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={form.consent}
+                    onChange={(e) => {
+                      setForm({ ...form, consent: e.target.checked });
+                      setErrors((prev) => ({ ...prev, consent: "" }));
+                    }}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--primary)]"
+                  />
+                  <span>
+                    I am the parent or legal guardian, or a student aged 18 or above, and I consent to Alfath Online Tutoring using these details to respond to my enquiry (
+                    <a
+                      href="/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[var(--primary-dark)] underline underline-offset-2"
+                    >
+                      Privacy Policy
+                    </a>
+                    ).
+                  </span>
+                </label>
+                {errors.consent && <p className="mt-1 text-xs text-red-600">{errors.consent}</p>}
+              </div>
               <Button type="submit" variant="primary" disabled={submitting} data-cta="course-landing-submit" className="w-full">
                 {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</> : "Enquire Now"}
               </Button>

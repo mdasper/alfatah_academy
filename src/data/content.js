@@ -493,7 +493,6 @@ export const siteContent = {
         titleAfter: "Today",
         subtitle: "Share your grade, board, or course interest and our team will contact you shortly.",
       },
-      formEndpoint: "https://formspree.io/f/placeholder", // TODO: Replace with client's Formspree/EmailJS endpoint
     },
   },
 };
