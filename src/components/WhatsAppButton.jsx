@@ -1,14 +1,54 @@
 import { siteContent } from "../data/content";
 
 export default function WhatsAppButton() {
+  const instagram = siteContent.socials.find((s) => s.icon === "instagram");
+  const facebook = siteContent.socials.find((s) => s.icon === "facebook");
+
   return (
-    <a
-      href={siteContent.contact.whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      className="group fixed right-6 bottom-6 z-40 hidden lg:flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.38)] transition-transform duration-300 hover:scale-105"
-    >
+    <div className="fixed right-6 bottom-6 z-40 hidden lg:flex flex-col items-center gap-3">
+      {instagram && (
+        <a
+          href={instagram.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow us on Instagram"
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-[0_8px_22px_rgba(220,39,67,0.35)] transition-transform duration-300 hover:scale-110"
+        >
+          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+          <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-full bg-[var(--heading)] px-3 py-1 text-xs font-medium text-[var(--bg)] opacity-0 shadow-[var(--shadow-md)] transition-all duration-300 translate-x-2 group-hover:translate-x-0 group-hover:opacity-100">
+            Instagram
+          </span>
+        </a>
+      )}
+
+      {facebook && (
+        <a
+          href={facebook.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow us on Facebook"
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-[0_8px_22px_rgba(24,119,242,0.35)] transition-transform duration-300 hover:scale-110"
+        >
+          <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73Z" />
+          </svg>
+          <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-full bg-[var(--heading)] px-3 py-1 text-xs font-medium text-[var(--bg)] opacity-0 shadow-[var(--shadow-md)] transition-all duration-300 translate-x-2 group-hover:translate-x-0 group-hover:opacity-100">
+            Facebook
+          </span>
+        </a>
+      )}
+
+      <a
+        href={siteContent.contact.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.38)] transition-transform duration-300 hover:scale-105"
+      >
       {/* Pulse ring */}
       <span
         aria-hidden="true"
@@ -27,6 +67,7 @@ export default function WhatsAppButton() {
       <span className="pointer-events-none absolute right-16 whitespace-nowrap rounded-full bg-[var(--heading)] px-3.5 py-1.5 text-xs font-medium text-[var(--bg)] opacity-0 shadow-[var(--shadow-md)] transition-all duration-300 translate-x-2 group-hover:translate-x-0 group-hover:opacity-100">
         Chat with us
       </span>
-    </a>
+      </a>
+    </div>
   );
 }

@@ -207,18 +207,28 @@ export default function Footer() {
               {siteContent.brand.description}
             </p>
             <div className="mt-6 flex items-center gap-3">
-              {siteContent.socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--dark-border)] bg-[var(--dark-card)] text-[var(--on-dark)] transition-all duration-300 hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-white"
-                >
-                  <SocialIcon name={social.icon} />
-                </a>
-              ))}
+              {siteContent.socials.map((social) => {
+                const brandBg =
+                  social.icon === "instagram"
+                    ? "bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white border-transparent shadow-[0_6px_18px_rgba(220,39,67,0.32)]"
+                    : social.icon === "facebook"
+                    ? "bg-[#1877F2] text-white border-transparent shadow-[0_6px_18px_rgba(24,119,242,0.32)]"
+                    : social.icon === "whatsapp"
+                    ? "bg-[#25D366] text-white border-transparent shadow-[0_6px_18px_rgba(37,211,102,0.32)]"
+                    : "border-[var(--dark-border)] bg-[var(--dark-card)] text-[var(--on-dark)]";
+                return (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className={`flex h-10 w-10 items-center justify-center rounded-full border transition-transform duration-300 hover:scale-110 ${brandBg}`}
+                  >
+                    <SocialIcon name={social.icon} />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
