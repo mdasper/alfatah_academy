@@ -131,6 +131,22 @@ export default function ContactFormSection() {
     }
 
     setSubmitting(true);
+    const lines = [
+      `*New Admission Enquiry — ${siteContent.brand.name}*`,
+      `• *Student Name:* ${form.studentName}`,
+      `• *Parent Name:* ${form.parentName}`,
+      `• *Phone:* ${form.phone}`,
+      form.email ? `• *Email:* ${form.email}` : null,
+      `• *Grade:* ${form.grade}`,
+      form.board ? `• *Board:* ${form.board}` : null,
+      `• *Programme:* ${form.programme}`,
+      form.subjectOrCourse ? `• *Subject / Course:* ${form.subjectOrCourse}` : null,
+      form.message ? `• *Message:* ${form.message}` : null,
+    ].filter(Boolean);
+
+    const waUrl = `https://wa.me/918610778845?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
     try {
       await fetch(endpoint, {
         method: "POST",
@@ -154,7 +170,7 @@ export default function ContactFormSection() {
         </div>
       )}
 
-      <div className="mx-auto grid max-w-[1680px] grid-cols-1 gap-12 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[1680px] grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
         {/* Left: Form */}
         <div className="lg:col-span-7">
           <div className="relative overflow-hidden rounded-[28px] border border-[rgba(217,150,43,0.2)] bg-[var(--surface)] p-6 shadow-[var(--shadow-lg)] sm:p-10">
@@ -339,7 +355,7 @@ export default function ContactFormSection() {
         </div>
 
         {/* Right: Contact Cards with Copy Micro-Toast */}
-        <div className="lg:col-span-5 space-y-5">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {siteContent.contact.phone && (
               <Card className="h-full p-5">
