@@ -302,7 +302,7 @@ export const siteContent = {
       duration: "On enquiry",
       emoji: "🗣️",
       short: "Guided speaking practice to help students communicate clearly and confidently.",
-      image: "/images/group-study.webp",
+      image: "/images/spoken-english.webp",
     },
     {
       id: "neet-jee-foundation",
@@ -311,7 +311,7 @@ export const siteContent = {
       duration: "On enquiry",
       emoji: "🧪",
       short: "Early conceptual foundation in Science and Mathematics for NEET and JEE aspirants.",
-      image: "/images/science-lab.webp",
+      image: "/images/neet-jee.webp",
     },
     {
       id: "abacus-programme",
@@ -341,7 +341,7 @@ export const siteContent = {
       emoji: "📘",
       description: "Structured online classes for Grade 4 to Grade 12 across 4 major boards.",
       highlights: ["CBSE, TN State, ICSE, IGCSE", "9 Core & Stream Subjects", "Personalised Support"],
-      image: "/images/online-laptop.webp",
+      image: "/images/school-tuition.webp",
       filterValue: "School Tuition",
     },
     {
@@ -350,7 +350,7 @@ export const siteContent = {
       emoji: "🗣️",
       description: "Specialised online language programmes in Tamil, Arabic, Hindi, and French.",
       highlights: ["Tamil (தமிழ்) & Arabic (العربية)", "Hindi (हिन्दी) & French", "Structured Progression"],
-      image: "/images/english-books.webp",
+      image: "/images/language-courses.webp",
       filterValue: "Language Courses",
     },
     {
@@ -359,7 +359,7 @@ export const siteContent = {
       emoji: "🚀",
       description: "Skill-development courses including Abacus, Vedic Maths, English, and NEET/JEE Foundation.",
       highlights: ["Abacus (Levels 1–10) & Vedic Maths", "3-Month Master Classes", "NEET & JEE Foundation"],
-      image: "/images/science-lab.webp",
+      image: "/images/campus-hall.webp",
       filterValue: "Special Courses",
     },
   ],
