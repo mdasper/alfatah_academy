@@ -19,6 +19,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 const ThankYou = lazy(() => import("./pages/ThankYou"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const Reviews = lazy(() => import("./pages/Reviews"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function AppShell() {
@@ -34,6 +35,7 @@ function AppShell() {
       "/faculty": `Faculty & Departments | ${siteContent.brand.name}`,
       "/contact": `Contact & Enquiry | ${siteContent.brand.name}`,
       "/privacy": `Privacy Policy | ${siteContent.brand.name}`,
+      "/reviews": `Reviews | ${siteContent.brand.name}`,
     };
     document.title = titles[location.pathname] || `${siteContent.brand.name}`;
   }, [location.pathname, isLanding]);
@@ -59,6 +61,7 @@ function AppShell() {
         <Route path="/lp/*" element={<Navigate to="/lp/admissions" replace />} />
         <Route path="/thank-you" element={<ThankYou />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/reviews" element={<Reviews />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
