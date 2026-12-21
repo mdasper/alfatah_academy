@@ -81,20 +81,30 @@ export const siteContent = {
     path: "/contact",
   },
 
-  // TODO: Replace placeholder contact details with client's confirmed phone, WhatsApp, and email
   contact: {
-    phone: "+91 98765 43210", // PLACEHOLDER - confirm with client
-    email: "admissions@alfathacademy.in", // PLACEHOLDER - confirm with client
+    phone: "+91 86107 78845",
+    email: "alfathonlinetutoring@gmail.com",
     modeLabel: "Online classes: anywhere",
     whatsappUrl:
-      "https://wa.me/919876543210?text=Hello%20Alfath%20Online%20Tutoring%20Academy%2C%20I%20would%20like%20to%20enquire%20about%20your%20courses.", // PLACEHOLDER
+      "https://wa.me/918610778845?text=Hello%20Alfath%20Online%20Tutoring%20Private%20Limited%2C%20I%20would%20like%20to%20enquire%20about%20your%20courses.",
   },
 
   socials: [
-    { name: "Instagram", href: "https://instagram.com", icon: "instagram" },
-    { name: "Facebook", href: "https://facebook.com", icon: "facebook" },
-    { name: "YouTube", href: "https://youtube.com", icon: "youtube" },
-    { name: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
+    {
+      name: "Instagram",
+      href: "https://www.instagram.com/alfath_online_tutoring.pvt.ltd?evlk=MXZmbTJ0ODUwMGpi",
+      icon: "instagram",
+    },
+    {
+      name: "Facebook",
+      href: "https://www.facebook.com/share/1MLwBBKcC9/",
+      icon: "facebook",
+    },
+    {
+      name: "WhatsApp",
+      href: "https://wa.me/918610778845",
+      icon: "whatsapp",
+    },
   ],
 
   /** @type {BoardItem[]} */
@@ -281,7 +291,8 @@ export const siteContent = {
       id: "tamil-reading-writing",
       title: "Tamil Reading and Writing Master Course",
       category: "Special Courses",
-      duration: "3 months",
+      duration: "3 Months",
+      fee: "₹5,999",
       emoji: "✏️",
       short: "A focused 3-month programme to build confident Tamil reading and writing skills.",
       image: "/images/english-books.webp",
@@ -290,16 +301,18 @@ export const siteContent = {
       id: "english-grammar-master",
       title: "English Grammar Master Class",
       category: "Special Courses",
-      duration: "3 months",
+      duration: "2 Months",
+      fee: "₹4,999",
       emoji: "📘",
-      short: "A structured 3-month master class covering core English grammar rules and usage.",
+      short: "A structured 2-month master class covering core English grammar rules and usage.",
       image: "/images/student-desk.webp",
     },
     {
       id: "spoken-english",
       title: "Spoken English Course",
       category: "Special Courses",
-      duration: "On enquiry",
+      duration: "3 Months",
+      fee: "₹5,999",
       emoji: "🗣️",
       short: "Guided speaking practice to help students communicate clearly and confidently.",
       image: "/images/spoken-english.webp",
@@ -308,7 +321,8 @@ export const siteContent = {
       id: "neet-jee-foundation",
       title: "NEET and JEE Foundation Course",
       category: "Special Courses",
-      duration: "On enquiry",
+      duration: "4 Months",
+      fee: "₹8,999",
       emoji: "🧪",
       short: "Early conceptual foundation in Science and Mathematics for NEET and JEE aspirants.",
       image: "/images/neet-jee.webp",
@@ -319,6 +333,7 @@ export const siteContent = {
       category: "Special Courses",
       duration: "Levels 1 to 10",
       levels: "Levels 1 to 10",
+      fee: "₹2,000 / level",
       emoji: "🧮",
       short: "Progressive mental arithmetic training structured across Levels 1 to 10.",
       image: "/images/abacus-beads.webp",
@@ -328,6 +343,7 @@ export const siteContent = {
       title: "Vedic Mathematics",
       category: "Special Courses",
       duration: "On enquiry",
+      fee: "Fee on enquiry",
       emoji: "⚡",
       short: "Fast, logical calculation techniques to boost speed and confidence in maths.",
       image: "/images/vedic-maths.webp",
@@ -418,25 +434,12 @@ export const siteContent = {
     "Skills & Foundation",
   ],
 
-  /**
-   * Sample faculty placeholders.
-   * TODO: Replace with real staff names, photos, qualifications, and experience.
-   */
   facultyMembers: [
-    { id: "f-math-1", initials: "AM", name: "Mathematics Faculty", department: "Mathematics", subject: "Mathematics", isSample: true },
-    { id: "f-math-2", initials: "RK", name: "Senior Maths Mentor", department: "Mathematics", subject: "Mathematics & Vedic Maths", isSample: true },
-    { id: "f-sci-1", initials: "SP", name: "Physics Faculty", department: "Science & Streams", subject: "Physics & Science", isSample: true },
-    { id: "f-sci-2", initials: "NV", name: "Chemistry Faculty", department: "Science & Streams", subject: "Chemistry & Science", isSample: true },
-    { id: "f-sci-3", initials: "DR", name: "Biology Faculty", department: "Science & Streams", subject: "Biology & NEET Foundation", isSample: true },
-    { id: "f-soc-1", initials: "KM", name: "Social Science Faculty", department: "Social Science", subject: "Social Science", isSample: true },
-    { id: "f-com-1", initials: "AR", name: "Accountancy Faculty", department: "Commerce", subject: "Accountancy", isSample: true },
-    { id: "f-com-2", initials: "VS", name: "Commerce Faculty", department: "Commerce", subject: "Business Studies & Economics", isSample: true },
-    { id: "f-lan-1", initials: "TK", name: "Tamil Language Mentor", department: "Languages", subject: "Tamil (தமிழ்)", isSample: true },
-    { id: "f-lan-2", initials: "MF", name: "Arabic Language Mentor", department: "Languages", subject: "Arabic (العربية)", isSample: true },
-    { id: "f-lan-3", initials: "PS", name: "Hindi Language Mentor", department: "Languages", subject: "Hindi (हिन्दी)", isSample: true },
-    { id: "f-lan-4", initials: "CL", name: "French Language Mentor", department: "Languages", subject: "French (Français)", isSample: true },
-    { id: "f-skl-1", initials: "EG", name: "English Faculty", department: "Skills & Foundation", subject: "Spoken English & Grammar", isSample: true },
-    { id: "f-skl-2", initials: "AB", name: "Abacus Mentor", department: "Skills & Foundation", subject: "Abacus (Levels 1–10)", isSample: true },
+    { id: "angelin", initials: "AN", name: "Angelin", department: "Mathematics", subject: "Senior Math Faculty", isSample: false },
+    { id: "naseeha", initials: "NA", name: "Naseeha", department: "Skills & Foundation", subject: "Abacus and Math Faculty", isSample: false },
+    { id: "shabirnisha", initials: "SH", name: "Shabirnisha", department: "Science & Streams", subject: "Chemistry Faculty", isSample: false },
+    { id: "swetha", initials: "SW", name: "Swetha", department: "Science & Streams", subject: "Physics Faculty", isSample: false },
+    { id: "aisha", initials: "AI", name: "Aisha", department: "Science & Streams", subject: "Science Faculty", isSample: false },
   ],
 
   pages: {
@@ -534,7 +537,7 @@ export function getAllCatalogCourses() {
     boardLabel: "Skill Development",
     grade: c.levels || "Special Programme",
     duration: c.duration,
-    fee: "Fee on enquiry",
+    fee: c.fee || "Fee on enquiry",
     emoji: c.emoji,
     image: c.image,
     short: c.short,
