@@ -260,16 +260,22 @@ export default function Navbar() {
               </Button>
               <div className="flex flex-col gap-2.5 text-sm text-[var(--on-dark-muted)]">
                 {siteContent.contact.phone && (
-                  <span className="flex items-center gap-2">
+                  <a
+                    href={`tel:${siteContent.contact.phone}`}
+                    className="flex items-center gap-2 transition-colors hover:text-[var(--primary-light)]"
+                  >
                     <Phone className="h-4 w-4 text-[var(--primary)]" />
                     {siteContent.contact.phone}
-                  </span>
+                  </a>
                 )}
                 {siteContent.contact.email && (
-                  <span className="flex items-center gap-2">
+                  <a
+                    href={`mailto:${siteContent.contact.email}`}
+                    className="flex items-center gap-2 transition-colors hover:text-[var(--primary-light)]"
+                  >
                     <Mail className="h-4 w-4 text-[var(--primary)]" />
                     {siteContent.contact.email}
-                  </span>
+                  </a>
                 )}
               </div>
             </motion.div>

@@ -281,13 +281,23 @@ export default function Footer() {
               {siteContent.contact.phone && (
                 <li className="flex items-center justify-center gap-2.5 md:justify-start">
                   <Phone className="h-4 w-4 shrink-0 text-[var(--primary)]" />
-                  <span>{siteContent.contact.phone}</span>
+                  <a
+                    href={`tel:${siteContent.contact.phone}`}
+                    className="transition-colors hover:text-[var(--primary-light)]"
+                  >
+                    {siteContent.contact.phone}
+                  </a>
                 </li>
               )}
               {siteContent.contact.email && (
                 <li className="flex items-center justify-center gap-2.5 md:justify-start">
                   <Mail className="h-4 w-4 shrink-0 text-[var(--primary)]" />
-                  <span>{siteContent.contact.email}</span>
+                  <a
+                    href={`mailto:${siteContent.contact.email}`}
+                    className="transition-colors hover:text-[var(--primary-light)]"
+                  >
+                    {siteContent.contact.email}
+                  </a>
                 </li>
               )}
               <li className="flex items-center justify-center gap-2.5 md:justify-start">
