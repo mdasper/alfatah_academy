@@ -17,6 +17,26 @@ const REVIEW_VIDEOS = [
     title: "Parent & Student Review 03",
     src: "/videos/review-3.mp4",
   },
+  {
+    id: "review-4",
+    title: "Parent & Student Review 04",
+    src: "/videos/review-4.mp4",
+  },
+  {
+    id: "review-5",
+    title: "Parent & Student Review 05",
+    src: "/videos/review-5.mp4",
+  },
+  {
+    id: "review-6",
+    title: "Parent & Student Review 06",
+    src: "/videos/review-6.mp4",
+  },
+  {
+    id: "review-7",
+    title: "Parent & Student Review 07",
+    src: "/videos/review-7.mp4",
+  },
 ];
 
 export default function Reviews() {
