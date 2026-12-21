@@ -236,7 +236,7 @@ export const siteContent = {
       id: "economics",
       name: "Economics",
       emoji: "📊",
-      image: "/images/online-laptop.webp",
+      image: "/images/economics-charts.webp",
       group: "Commerce",
       boards: "all",
       grades: "Higher grades (confirm)",
