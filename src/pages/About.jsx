@@ -13,11 +13,11 @@ export default function About() {
   return (
     <main id="main-content" className="relative w-full">
       <PageHero {...hero} />
+      <FoundersAndLegal />
       <OurStory />
       <VisionMission />
       <WhoWeTeach />
       <OnlineExperienceDark />
-      <FoundersAndLegal />
       <OurPromiseLight />
     </main>
   );
