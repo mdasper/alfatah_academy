@@ -73,6 +73,7 @@ export const siteContent = {
     { label: "About", path: "/about" },
     { label: "Courses", path: "/courses" },
     { label: "Faculty", path: "/faculty" },
+    { label: "Reviews", path: "/reviews" },
     { label: "Contact", path: "/contact" },
   ],
 
