@@ -357,7 +357,7 @@ export const siteContent = {
       fee: "Fee on enquiry",
       emoji: "🧠",
       short: "Structured aptitude and logical reasoning training designed for competitive exams.",
-      image: "/images/online-laptop.webp",
+      image: "/images/aptitude-reasoning.jpg",
     },
   ],
 
