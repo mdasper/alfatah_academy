@@ -349,6 +349,16 @@ export const siteContent = {
       short: "Fast, logical calculation techniques to boost speed and confidence in maths.",
       image: "/images/vedic-maths.webp",
     },
+    {
+      id: "aptitude-logical-reasoning",
+      title: "Aptitude & Logical Reasoning Course",
+      category: "Special Courses",
+      duration: "3 Months",
+      fee: "Fee on enquiry",
+      emoji: "🧠",
+      short: "Structured aptitude and logical reasoning training designed for competitive exams.",
+      image: "/images/online-laptop.webp",
+    },
   ],
 
   programmes: [
