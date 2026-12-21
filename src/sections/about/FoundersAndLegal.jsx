@@ -28,13 +28,13 @@ export default function FoundersAndLegal() {
           {DIRECTORS.map((director, idx) => (
             <Reveal key={director.name} delay={idx * 0.1}>
               <div className="flex flex-col items-center">
-                <div className="h-44 w-44 overflow-hidden rounded-full border-2 border-[rgba(217,150,43,0.65)] bg-[#cbd3de] ring-4 ring-[rgba(217,150,43,0.15)] shadow-[0_14px_36px_rgba(0,0,0,0.45)] sm:h-52 sm:w-52">
+                <div className="aspect-square w-52 overflow-hidden rounded-[24px] border-2 border-[rgba(217,150,43,0.65)] bg-[#cbd3de] ring-4 ring-[rgba(217,150,43,0.15)] shadow-[0_14px_36px_rgba(0,0,0,0.45)] sm:w-60">
                   <SmartImage
                     src={director.image}
                     alt={director.name}
-                    width="208"
-                    height="208"
-                    className="h-full w-full object-contain object-bottom scale-95"
+                    width="240"
+                    height="240"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <h3 className="mt-6 max-w-xs font-serif text-xl font-semibold leading-snug text-white sm:text-2xl">
