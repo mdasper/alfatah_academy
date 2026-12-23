@@ -134,13 +134,24 @@ export default function ContactFormSection() {
     }
 
     setSubmitting(true);
-    const waUrl = buildWhatsAppEnquiryUrl({
-      ...form,
-      src: "Contact Page",
-    });
-    window.open(waUrl, "_blank", "noopener,noreferrer");
+    const subject = encodeURIComponent(`Admission Enquiry - ${form.studentName} (${form.grade})`);
+    const bodyLines = [
+      `Student Name: ${form.studentName}`,
+      `Parent Name: ${form.parentName}`,
+      `Phone: ${form.phone}`,
+      form.email ? `Email: ${form.email}` : null,
+      `Grade: ${form.grade}`,
+      form.board ? `Board: ${form.board}` : null,
+      form.programme ? `Programme: ${form.programme}` : null,
+      form.message ? `Message: ${form.message}` : null,
+      `Source: Contact Page`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const mailtoUrl = `mailto:alfathonlinetutoring@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+    window.location.href = mailtoUrl;
 
-    setLastWaUrl(waUrl);
+    setLastWaUrl(mailtoUrl);
     setSubmitting(false);
     setSubmitted(true);
   };
@@ -177,14 +188,14 @@ export default function ContactFormSection() {
                   <Check className="h-8 w-8" />
                 </div>
                 <h3 className="mt-5 font-serif text-2xl font-semibold text-[var(--heading)]">
-                  Press Send in WhatsApp to complete your enquiry.
+                  Press Send in your email app to complete your enquiry.
                 </h3>
                 <p className="mt-2 text-xs text-[var(--muted)]">
                   Next: 1. We review your grade &amp; board → 2. Share batch options → 3. Start learning
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-4">
-                  <Button href={lastWaUrl || siteContent.contact.whatsappUrl} variant="primary" data-cta="contact-success-whatsapp">
-                    Open WhatsApp
+                  <Button href={lastWaUrl || "mailto:alfathonlinetutoring@gmail.com"} variant="primary" data-cta="contact-success-email">
+                    Open Email App
                   </Button>
                   <button
                     type="button"
