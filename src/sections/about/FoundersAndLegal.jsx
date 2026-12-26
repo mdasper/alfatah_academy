@@ -5,12 +5,30 @@ const DIRECTORS = [
   {
     name: "Kader Mohaideen Niyazi Asma Aheth",
     role: "Founder & Director",
-    image: "/images/director-asma.webp",
+    image: "/images/founder-asma.jpg",
   },
   {
     name: "Mohamed Farook Kader Mohaideen Niyazi",
     role: "Director",
     image: "/images/director-farook.webp",
+  },
+];
+
+const LEADERSHIP_TEAM = [
+  {
+    name: "Mr. Fasil",
+    role: "Executive Director & Finance Head",
+    image: "/images/team-fasil.jpg",
+  },
+  {
+    name: "Cefana",
+    role: "HR & Sales Head",
+    image: "/images/team-cefana.jpg",
+  },
+  {
+    name: "Mrs. Farwa Yasar",
+    role: "Academic Coordinator & Monitor",
+    image: "/images/team-farwa.jpg",
   },
 ];
 
@@ -42,6 +60,30 @@ export default function FoundersAndLegal() {
                 </h3>
                 <p className="mt-2 text-sm font-medium text-[var(--primary-light)]">
                   {director.role}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
+          {LEADERSHIP_TEAM.map((member, idx) => (
+            <Reveal key={member.name} delay={idx * 0.1}>
+              <div className="flex flex-col items-center">
+                <div className="aspect-square w-44 overflow-hidden rounded-[24px] border-2 border-[rgba(217,150,43,0.65)] bg-[#cbd3de] ring-4 ring-[rgba(217,150,43,0.15)] shadow-[0_14px_36px_rgba(0,0,0,0.45)] sm:w-48">
+                  <SmartImage
+                    src={member.image}
+                    alt={member.name}
+                    width="192"
+                    height="192"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <h3 className="mt-5 max-w-xs font-serif text-lg font-semibold leading-snug text-white sm:text-xl">
+                  {member.name}
+                </h3>
+                <p className="mt-1.5 text-sm font-medium text-[var(--primary-light)]">
+                  {member.role}
                 </p>
               </div>
             </Reveal>
