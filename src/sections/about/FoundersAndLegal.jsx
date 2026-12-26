@@ -21,7 +21,7 @@ const LEADERSHIP_TEAM = [
     image: "/images/team-fasil.jpg",
   },
   {
-    name: "Cefana",
+    name: "Mrs. Cefana",
     role: "HR & Sales Head",
     image: "/images/team-cefana.jpg",
   },
@@ -76,7 +76,7 @@ export default function FoundersAndLegal() {
                     alt={member.name}
                     width="192"
                     height="192"
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <h3 className="mt-5 max-w-xs font-serif text-lg font-semibold leading-snug text-white sm:text-xl">
